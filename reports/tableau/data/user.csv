@@ -1,4 +1,4 @@
-order_month,is_repeat_buyer,is_returning_buyer
+order_month,repeat_buyers,returning_buyers
 2017-01,23,0
 2017-02,20,2
 2017-03,37,5

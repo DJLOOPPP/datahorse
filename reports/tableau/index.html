@@ -1,39 +1,361 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olist 经营分析看板</title>
-<style>:root{--ink:#34302c;--muted:#81766d;--teal:#d86628;--cyan:#f08a3c;--bg:#f5efe7;--card:#fffdf9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Arial,"Microsoft YaHei",sans-serif}main{max-width:1200px;margin:auto;padding:24px 16px 50px}header{background:linear-gradient(135deg,#6b2f1a,#d86628);color:#fff;border-radius:18px;padding:28px 30px}h1{margin:4px 0 8px;font-size:30px}header p{margin:0;opacity:.9}.toolbar{display:flex;gap:10px;align-items:center;background:#fffdf9;padding:12px 14px;border-radius:12px;margin:12px 0}.toolbar select,.toolbar button{border:1px solid #e4c5ae;background:#fff;padding:7px 10px;border-radius:8px;color:var(--ink)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{border:0;background:#fae1cf;color:#075e68;padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:700}.tabs button.active{background:var(--teal);color:#fff}.panel{display:none}.panel.active{display:block}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 2px 12px #17374b12}.kpi-value{font-size:25px;font-weight:800;color:var(--teal);margin-top:4px}.muted{color:var(--muted)}.charts{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}.chart{min-height:330px}.chart h2{font-size:17px;color:var(--teal);margin:0 0 12px}.bars{display:flex;align-items:end;gap:6px;height:240px;border-bottom:1px solid #dbe8e8;padding:8px 4px}.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0}.bar{width:75%;background:linear-gradient(#e97832,#d86628);border-radius:5px 5px 0 0;min-height:2px}.bar-label{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;margin-top:5px}.bar-value{font-size:10px;color:var(--ink)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #edf1f1}th{color:var(--muted);font-weight:600}.note{margin-top:14px;color:var(--muted);font-size:12px}@media(max-width:760px){.charts{grid-template-columns:1fr}.chart{min-height:280px}.bars{height:190px}}
-</style></head><body><main><header><div class="muted" style="color:#fae1cf">OLIST COMMERCE DW · BROWSER DASHBOARD</div><h1>电商经营分析看板</h1><p>基于 ADS 主题数据的浏览器版交互看板，数据与 Tableau 工作簿使用同一套 CSV。</p></header><div class="toolbar"><label for="monthFilter">分析月份</label><select id="monthFilter"><option value="all">全部月份</option></select><button id="resetFilter">重置筛选</button></div><nav class="tabs"><button class="active" data-tab="overview">经营总览</button><button data-tab="commercial">商品与商家</button><button data-tab="customer">用户与支付</button><button data-tab="fulfillment">物流履约</button></nav><section id="overview" class="panel active"><h2 style="color:var(--teal)">经营总览</h2><div class="kpis"><article class="card"><div class="muted">商品成交额</div><div class="kpi-value">R$ 13,181,027</div></article><article class="card"><div class="muted">成交订单</div><div class="kpi-value">96,211</div></article><article class="card"><div class="muted">买家数</div><div class="kpi-value">94,930</div></article><article class="card"><div class="muted">客单价</div><div class="kpi-value">R$ 137.00</div></article></div><div class="charts"><article class="card chart"><h2>月度经营指标</h2><table><thead><tr><th>名称</th><th>指标</th></tr></thead><tbody><tr><td>2017-11</td><td>987,765</td></tr><tr><td>2018-05</td><td>977,545</td></tr><tr><td>2018-04</td><td>973,534</td></tr><tr><td>2018-03</td><td>953,356</td></tr><tr><td>2018-01</td><td>924,645</td></tr><tr><td>2018-07</td><td>867,953</td></tr><tr><td>2018-06</td><td>856,078</td></tr><tr><td>2018-08</td><td>838,577</td></tr></tbody></table></article><article class="card chart"><h2>分析说明</h2><p class="muted">页面使用 ADS 聚合数据，支持月份筛选和主题切换。详细口径与 Tableau 工作簿保持一致。</p></article></div></section><section id="commercial" class="panel"><h2 style="color:var(--teal)">商品与商家</h2><div class="kpis"><article class="card"><div class="muted">商品成交额</div><div class="kpi-value">R$ 13,181,027</div></article><article class="card"><div class="muted">类目数</div><div class="kpi-value">74</div></article><article class="card"><div class="muted">商家数</div><div class="kpi-value">200</div></article><article class="card"><div class="muted">商家成交额</div><div class="kpi-value">R$ 2,649,507</div></article></div><div class="charts"><article class="card chart"><h2>类目成交额排名</h2><table><thead><tr><th>名称</th><th>指标</th></tr></thead><tbody><tr><td>health_beauty</td><td>119,391</td></tr><tr><td>watches_gifts</td><td>119,365</td></tr><tr><td>health_beauty</td><td>106,746</td></tr><tr><td>health_beauty</td><td>103,524</td></tr><tr><td>computers_accessories</td><td>100,132</td></tr><tr><td>watches_gifts</td><td>95,661</td></tr><tr><td>watches_gifts</td><td>95,292</td></tr><tr><td>watches_gifts</td><td>95,165</td></tr></tbody></table></article><article class="card chart"><h2>分析说明</h2><p class="muted">页面使用 ADS 聚合数据，支持月份筛选和主题切换。详细口径与 Tableau 工作簿保持一致。</p></article></div></section><section id="customer" class="panel"><h2 style="color:var(--teal)">用户与支付</h2><div class="kpis"><article class="card"><div class="muted">复购买家</div><div class="kpi-value">1,220</div></article><article class="card"><div class="muted">回流买家</div><div class="kpi-value">1,826</div></article><article class="card"><div class="muted">支付金额</div><div class="kpi-value">R$ 15,375,875</div></article><article class="card"><div class="muted">支付笔数</div><div class="kpi-value">100,473</div></article></div><div class="charts"><article class="card chart"><h2>支付方式金额</h2><table><thead><tr><th>名称</th><th>指标</th></tr></thead><tbody><tr><td>credit_card</td><td>914,169</td></tr><tr><td>credit_card</td><td>910,311</td></tr><tr><td>credit_card</td><td>906,987</td></tr><tr><td>credit_card</td><td>901,398</td></tr><tr><td>credit_card</td><td>840,478</td></tr><tr><td>credit_card</td><td>801,290</td></tr><tr><td>credit_card</td><td>781,936</td></tr><tr><td>credit_card</td><td>775,887</td></tr></tbody></table></article><article class="card chart"><h2>分析说明</h2><p class="muted">页面使用 ADS 聚合数据，支持月份筛选和主题切换。详细口径与 Tableau 工作簿保持一致。</p></article></div></section><section id="fulfillment" class="panel"><h2 style="color:var(--teal)">物流履约</h2><div class="kpis"><article class="card"><div class="muted">覆盖州数</div><div class="kpi-value">27</div></article><article class="card"><div class="muted">准时率</div><div class="kpi-value">93.2%</div></article><article class="card"><div class="muted">订单量</div><div class="kpi-value">96,211</div></article><article class="card"><div class="muted">履约州记录</div><div class="kpi-value">533</div></article></div><div class="charts"><article class="card chart"><h2>州订单量排名</h2><table><thead><tr><th>名称</th><th>指标</th></tr></thead><tbody><tr><td>SP</td><td>3,164</td></tr><tr><td>SP</td><td>3,138</td></tr><tr><td>SP</td><td>3,002</td></tr><tr><td>SP</td><td>2,975</td></tr><tr><td>SP</td><td>2,971</td></tr><tr><td>SP</td><td>2,899</td></tr><tr><td>SP</td><td>2,738</td></tr><tr><td>SP</td><td>2,715</td></tr></tbody></table></article><article class="card chart"><h2>分析说明</h2><p class="muted">页面使用 ADS 聚合数据，支持月份筛选和主题切换。详细口径与 Tableau 工作簿保持一致。</p></article></div></section><p class="note">数据来源：data/tableau · 页面部署于 GitHub Pages · Tableau Desktop 工作簿仍可用于本地深度分析。</p></main>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olist 经营分析看板</title>
+<style>
+:root{--ink:#34302c;--muted:#81766d;--teal:#d86628;--cyan:#f08a3c;--bg:#f5efe7;--card:#fffdf9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Arial,"Microsoft YaHei",sans-serif}
+main{max-width:1200px;margin:auto;padding:24px 16px 50px}
+header{background:linear-gradient(135deg,#6b2f1a,#d86628);color:#fff;border-radius:18px;padding:28px 30px}
+h1{margin:4px 0 8px;font-size:30px}
+header p{margin:0;opacity:.9}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fffdf9;padding:12px 14px;border-radius:12px;margin:12px 0}
+.toolbar select,.toolbar button{border:1px solid #e4c5ae;background:#fff;padding:7px 10px;border-radius:8px;color:var(--ink)}
+.toolbar .tip{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{border:0;background:#fae1cf;color:#075e68;padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:700}
+.tabs button.active{background:var(--teal);color:#fff}
+.panel{display:none}
+.panel.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 2px 12px #17374b12}
+.kpi-value{font-size:25px;font-weight:800;color:var(--teal);margin-top:4px}
+.muted{color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px}
+.chart{min-height:330px}
+.chart.wide{grid-column:1/-1;min-height:260px}
+.chart h2{font-size:17px;color:var(--teal);margin:0 0 12px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.chart-head h2{margin-bottom:8px}
+.chart-head span{font-size:12px;color:var(--muted)}
+.bars{display:flex;align-items:end;gap:6px;height:240px;border-bottom:1px solid #dbe8e8;padding:8px 4px}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0}
+.bar{width:75%;background:linear-gradient(#e97832,#d86628);border-radius:5px 5px 0 0;min-height:2px}
+.bar-label{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;margin-top:5px}
+.bar-value{font-size:10px;color:var(--ink);white-space:nowrap}
+.hbars{display:flex;flex-direction:column;gap:7px}
+.hbar{display:grid;grid-template-columns:minmax(84px,150px) 1fr auto;align-items:center;gap:8px;font-size:12px}
+.hbar .label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .track{background:#f1f6f5;border-radius:4px;height:16px;overflow:hidden}
+.hbar .fill{display:block;height:100%;background:linear-gradient(90deg,#f08a3c,#d86628);border-radius:4px;min-width:2px}
+.hbar .val{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.trend-svg{width:100%;height:auto;display:block}
+.trend-point{cursor:pointer;fill:#fff;stroke:#d86628;stroke-width:3}
+.trend-point.active{fill:#d86628}
+.trend-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.note{margin-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.charts{grid-template-columns:1fr}.chart{min-height:280px}.bars{height:190px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="muted" style="color:#fae1cf">OLIST COMMERCE DW · BROWSER DASHBOARD</div>
+  <h1>电商经营分析看板</h1>
+  <p>基于 ADS 主题数据的浏览器版交互看板，数据与 Tableau 工作簿使用同一套 CSV。</p>
+</header>
+<div class="toolbar">
+  <label for="monthFilter">分析月份</label>
+  <select id="monthFilter"><option value="all">全部月份</option></select>
+  <button id="resetFilter">重置筛选</button>
+  <span class="tip">全窗口 KPI 使用去重口径；月份筛选会作用于 KPI、排名与月度图，趋势图始终显示全窗口并高亮所选月份。</span>
+</div>
+<nav class="tabs">
+  <button class="active" data-tab="overview">经营总览</button>
+  <button data-tab="commercial">商品与商家</button>
+  <button data-tab="customer">用户与支付</button>
+  <button data-tab="fulfillment">物流履约</button>
+</nav>
+<section id="overview" class="panel active"><h2 style="color:var(--teal)">经营总览</h2><p class="muted">正在加载看板数据…</p></section>
+<section id="commercial" class="panel"><h2 style="color:var(--teal)">商品与商家</h2><p class="muted">正在加载看板数据…</p></section>
+<section id="customer" class="panel"><h2 style="color:var(--teal)">用户与支付</h2><p class="muted">正在加载看板数据…</p></section>
+<section id="fulfillment" class="panel"><h2 style="color:var(--teal)">物流履约</h2><p class="muted">正在加载看板数据…</p></section>
+<noscript><article class="card"><h2>需要启用 JavaScript</h2><p class="muted">本页面从 reports/tableau/data/ 下的 CSV 动态加载数据并渲染图表，请启用 JavaScript 后刷新。</p></article></noscript>
+<p class="note">数据来源：reports/tableau/data（由 scripts/build_browser_data.py 从 data/tableau ADS CSV 生成）· 页面部署于 GitHub Pages · Tableau Desktop 工作簿仍可用于本地深度分析。<br>口径：全窗口买家 93,104（user 表去重），月度买家合计 94,930（不可跨月相加）；商家 2,945、类目 74、州 27；复购 月度 1,220 / 全窗口 2,789。</p>
+</main>
 <script>
-const base='data/';
-const configs={overview:{files:['overview.csv'],title:'经营总览',kpis:[['商品成交额','goods_amount','sum'],['成交订单','order_count','sum'],['买家数','buyer_count','sum'],['客单价','goods_amount/order_count','ratio']],charts:[['月度商品成交额','goods_amount'],['月度订单量','order_count']]},commercial:{files:['category.csv','seller.csv'],title:'商品与商家',kpis:[['商品成交额','goods_amount','sum'],['类目数','category_label','count'],['商家数','seller_id','count'],['准时率','ontime_order_count/eligible_order_count','ratio']],charts:[['类目成交额 Top 10','category_label:goods_amount'],['商家成交额 Top 10','seller_id:goods_amount']]},customer:{files:['user.csv','payment.csv'],title:'用户与支付',kpis:[['复购买家','is_repeat_buyer','sum'],['回流买家','is_returning_buyer','sum'],['支付金额','payment_amount','sum'],['支付笔数','payment_count','sum']],charts:[['月度复购买家','is_repeat_buyer'],['支付方式金额','payment_type:payment_amount']]},fulfillment:{files:['fulfillment.csv'],title:'物流履约',kpis:[['覆盖州数','customer_state','count'],['准时率','ontime_order_count/eligible_order_count','ratio'],['订单量','order_count','sum'],['平均配送天数','delivery_days','sum']],charts:[['州准时率 Top 10','customer_state:ontime_order_count/eligible_order_count'],['州订单量 Top 10','customer_state:order_count']]}};
-let cache={},selectedMonth='all';
-async function load(file){if(!cache[file]){const t=await fetch(base+file).then(r=>r.text());cache[file]=parse(t)}return cache[file]}
-function parse(t){const lines=t.trim().split(/\r?
-/),head=lines.shift().split(',');return lines.map(line=>{let a=[],c='',q=false;for(const x of line){if(x==='"')q=!q;else if(x===','&&!q){a.push(c);c=''}else c+=x}a.push(c);const o={};head.forEach((h,i)=>o[h]=a[i]??'');return o})}
-function filtered(rows){return selectedMonth==='all'?rows:rows.filter(r=>!r.order_month||r.order_month===selectedMonth)}
-function num(v){const n=Number(v);return Number.isFinite(n)?n:0}function fmt(v){return Math.round(v).toLocaleString('en-US')}function sum(rows,f){return rows.reduce((a,r)=>a+num(r[f]),0)}function ratio(rows,a,b){const d=sum(rows,b);return d?sum(rows,a)/d:0}function count(rows,f){return new Set(rows.map(r=>r[f]).filter(Boolean)).size}
-function aggregate(rows,dim,measure){const m={};for(const r of rows){const k=r[dim]||'未知';m[k]=(m[k]||0)+num(r[measure])}return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10)}
-function bars(items,percent=false){const max=Math.max(...items.map(x=>x[1]),1);return '<div class="bars">'+items.map(([k,v])=>'<div class="bar-wrap"><div class="bar-value">'+(percent?(v*100).toFixed(1)+'%':fmt(v))+'</div><div class="bar" style="height:'+Math.max(2,v/max*190)+'px"></div><div class="bar-label" title="'+k+'">'+k+'</div></div>').join('')+'</div>'}
-async function render(key){const c=configs[key],all=(await Promise.all(c.files.map(load))).map(filtered),rows=all.flat();let cards='';for(const [label,expr,type] of c.kpis){let v=expr==='delivery_days'?0:type==='sum'?sum(rows,expr):type==='count'?count(rows,expr):expr.includes('/')?ratio(rows,...expr.split('/')):0;cards+='<article class="card"><div class="muted">'+label+'</div><div class="kpi-value">'+(label.includes('率')?(v*100).toFixed(1)+'%':label.includes('天数')?v.toFixed(1):fmt(v))+'</div></article>'}let charts='';for(const [title,expr] of c.charts){const parts=expr.split(':');const dim=parts.length>1?parts[0]:null;const meas=parts.length>1?parts[1]:parts[0];let items;if(!dim){const m={};for(const r of all[0]){const k=r.order_month||'汇总';m[k]=(m[k]||0)+num(r[meas])}items=Object.entries(m)}else if(meas.includes('/')){const [a,b]=meas.split('/'),g={};for(const r of all[0]){const k=r[dim]||'未知';g[k]??={a:0,b:0};g[k].a+=num(r[a]);g[k].b+=num(r[b])}items=Object.entries(g).map(([k,x])=>[k,x.b?x.a/x.b:0]).sort((a,b)=>b[1]-a[1]).slice(0,10)}else items=aggregate(all[0],dim,meas);charts+='<article class="card chart"><h2>'+title+'</h2>'+bars(items,meas?.includes('ontime_order_count'))+'</article>'}document.getElementById(key).innerHTML='<h2 style="color:var(--teal)">'+c.title+'</h2><div class="kpis">'+cards+'</div><div class="charts">'+charts+'</div>'}
-function showError(err){console.error(err);const active=document.querySelector('.tabs button.active');if(active)document.getElementById(active.dataset.tab).innerHTML='<article class=\"card\"><h2>看板加载失败</h2><p class=\"muted\">请刷新页面后重试。</p></article>'}async function init(){const rows=await load('overview.csv');const months=[...new Set(rows.map(r=>r.order_month).filter(Boolean))];document.getElementById('monthFilter').innerHTML='<option value="all">全部月份</option>'+months.map(m=>'<option>'+m+'</option>').join('');render('overview')}
-document.getElementById('monthFilter').onchange=()=>{selectedMonth=document.getElementById('monthFilter').value;const active=document.querySelector('.tabs button.active');render(active?active.dataset.tab:'overview').catch(showError)};document.getElementById('resetFilter').onclick=()=>{selectedMonth='all';document.getElementById('monthFilter').value='all';const active=document.querySelector('.tabs button.active');render(active?active.dataset.tab:'overview').catch(showError)};document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');render(b.dataset.tab).catch(showError)});init().catch(showError);
-</script><script>
-function value(rows,expr){if(expr.includes("/")){const p=expr.split("/");return ratio(rows,p[0],p[1])}return sum(rows,expr)}
-const trendExpr={overview:"goods_amount",commercial:"goods_amount",customer:"is_repeat_buyer",fulfillment:"ontime_order_count/eligible_order_count"};
-function enhancedTrend(rows,expr){const g={};for(const r of rows){const k=r.order_month||'';if(k)g[k]=(g[k]||0)+value([r],expr)}const a=Object.entries(g).sort((x,y)=>x[0].localeCompare(y[0]));const max=Math.max(...a.map(x=>x[1]),1);const pts=a.map((x,i)=>`${20+i*560/Math.max(a.length-1,1)},${190-(x[1]/max)*160}`).join(' ');return `<svg class="trend-svg" viewBox="0 0 600 220"><polyline points="${pts}" fill="none" stroke="#d86628" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${a.map((x,i)=>`<circle class="trend-point" data-month="${x[0]}" cx="${20+i*560/Math.max(a.length-1,1)}" cy="${190-(x[1]/max)*160}" r="5"><title>${x[0]} ${fmt(x[1])}</title></circle>`).join('')}</svg><div class="trend-labels">${a.filter((_,i)=>i%Math.max(1,Math.ceil(a.length/8))===0).map(x=>`<span>${x[0]}</span>`).join('')}</div>`}
-const baseRender=render;
-render=async function(key){await baseRender(key);const panel=document.getElementById(key);const c=configs[key];const rows=(await Promise.all(c.files.map(load))).flat().filter(r=>selectedMonth==='all'||!r.order_month||r.order_month===selectedMonth);const trend=document.createElement('article');trend.className='card chart wide';trend.innerHTML='<div class="chart-head"><h2>月度趋势</h2><span>点击节点筛选月份</span></div>'+enhancedTrend(rows,trendExpr[key]||'goods_amount');panel.querySelector('.charts').prepend(trend);panel.querySelectorAll('.trend-point').forEach(x=>x.onclick=()=>{selectedMonth=x.dataset.month;document.getElementById('monthFilter').value=selectedMonth;render(key).catch(showError)})};render('overview').catch(showError);
-</script><script>
-// 使用已生成的面板内容进行稳定切换，避免异步渲染异常影响页面显示
-for(const b of document.querySelectorAll('.tabs button')){b.onclick=()=>{for(const x of document.querySelectorAll('.tabs button'))x.classList.remove('active');for(const x of document.querySelectorAll('.panel'))x.classList.remove('active');b.classList.add('active');const panel=document.getElementById(b.dataset.tab);if(panel)panel.classList.add('active')}}
-</script></body></html>
+const DATA = 'data/';
+let summary = null;
+let cache = {};
+let selectedMonth = 'all';
+let activeTab = 'overview';
 
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const sum = (rows, f) => rows.reduce((a, r) => a + num(r[f]), 0);
+const ratio = (rows, a, b) => { const d = sum(rows, b); return d ? sum(rows, a) / d : null; };
+const distinct = (rows, f) => new Set(rows.map(r => r[f]).filter(Boolean)).size;
+const fmt = v => v == null ? '—' : Math.round(v).toLocaleString('en-US');
+const money = v => v == null ? '—' : 'R$ ' + Math.round(v).toLocaleString('en-US');
+const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
+const days = v => v == null ? '—' : v.toFixed(1) + ' 天';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+function parse(text) {
+  const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+  const head = lines.shift().split(',');
+  return lines.map(line => {
+    const cells = [];
+    let cur = '';
+    let q = false;
+    for (const ch of line) {
+      if (ch === '"') q = !q;
+      else if (ch === ',' && !q) { cells.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    cells.push(cur);
+    const row = {};
+    head.forEach((h, i) => { row[h] = cells[i] ?? ''; });
+    return row;
+  });
+}
 
+async function load(file) {
+  if (!cache[file]) {
+    const res = await fetch(DATA + file);
+    if (!res.ok) throw new Error('加载失败: ' + file + ' (' + res.status + ')');
+    cache[file] = parse(await res.text());
+  }
+  return cache[file];
+}
 
+function monthsOf(rows) {
+  return [...new Set(rows.map(r => r.order_month).filter(Boolean))].sort();
+}
 
+function agg(rows, dim, measure) {
+  const m = new Map();
+  for (const r of rows) {
+    const k = r[dim] || '未知';
+    m.set(k, (m.get(k) || 0) + num(r[measure]));
+  }
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
 
+function aggRatio(rows, dim, a, b) {
+  const m = new Map();
+  for (const r of rows) {
+    const k = r[dim] || '未知';
+    const v = m.get(k) || { a: 0, b: 0 };
+    v.a += num(r[a]);
+    v.b += num(r[b]);
+    m.set(k, v);
+  }
+  return [...m.entries()]
+    .map(([k, v]) => [k, v.b ? v.a / v.b : 0])
+    .filter(([, v]) => v > 0)
+    .sort((x, y) => y[1] - x[1]);
+}
 
+function hBars(items, limit, formatter) {
+  const top = items.slice(0, limit);
+  if (!top.length) return '<p class="muted">暂无数据</p>';
+  const max = Math.max(...top.map(x => x[1]), 1e-9);
+  return '<div class="hbars">' + top.map(([k, v]) =>
+    '<div class="hbar"><span class="label" title="' + esc(k) + '">' + esc(k) +
+    '</span><span class="track"><span class="fill" style="width:' +
+    Math.max(2, v / max * 100).toFixed(1) +
+    '%"></span></span><span class="val">' + formatter(v) + '</span></div>'
+  ).join('') + '</div>';
+}
 
+function vBars(rows, measure, formatter) {
+  const items = monthsOf(rows).map(m => [m, sum(rows.filter(r => r.order_month === m), measure)]);
+  if (!items.length) return '<p class="muted">暂无数据</p>';
+  const max = Math.max(...items.map(x => x[1]), 1);
+  const showValues = items.length <= 12;
+  const every = items.length > 14 ? 2 : 1;
+  return '<div class="bars">' + items.map(([k, v], i) =>
+    '<div class="bar-wrap">' + (showValues ? '<div class="bar-value">' + formatter(v) + '</div>' : '') +
+    '<div class="bar" title="' + esc(k) + ' ' + esc(formatter(v)) + '" style="height:' +
+    Math.max(2, v / max * 190) +
+    'px"></div><div class="bar-label" title="' + esc(k) + '">' +
+    (i % every === 0 ? esc(k.slice(2)) : '') + '</div></div>'
+  ).join('') + '</div>';
+}
 
+function trendSvg(rows, spec) {
+  const data = monthsOf(rows).map(m => {
+    const v = spec.value(rows.filter(r => r.order_month === m));
+    return [m, v == null ? 0 : v];
+  });
+  if (!data.length) return '<p class="muted">暂无数据</p>';
+  const W = 640, H = 170, left = 16, right = 16, top = 16, bottom = 24;
+  const vals = data.map(d => d[1]);
+  const vmax = Math.max(...vals, 1e-9);
+  const vmin = Math.min(...vals, vmax);
+  const span = (vmax - vmin) || Math.abs(vmax) || 1;
+  const low = vmin - span * 0.15;
+  const high = vmax + span * 0.15;
+  const x = i => left + i * (W - left - right) / Math.max(data.length - 1, 1);
+  const y = v => top + (1 - (v - low) / (high - low)) * (H - top - bottom);
+  const pts = data.map((d, i) => x(i).toFixed(1) + ',' + y(d[1]).toFixed(1)).join(' ');
+  const circles = data.map((d, i) =>
+    '<circle class="trend-point' + (d[0] === selectedMonth ? ' active' : '') +
+    '" data-month="' + esc(d[0]) + '" cx="' + x(i).toFixed(1) + '" cy="' + y(d[1]).toFixed(1) +
+    '" r="5"><title>' + esc(d[0]) + ' ' + esc(spec.label(d[1])) + '</title></circle>'
+  ).join('');
+  const step = Math.max(1, Math.ceil(data.length / 8));
+  const labels = data.filter((_, i) => i % step === 0 || i === data.length - 1)
+    .map(d => '<span>' + esc(d[0]) + '</span>').join('');
+  return '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '">' +
+    '<polyline points="' + pts + '" fill="none" stroke="#d86628" stroke-width="4" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/>' + circles + '</svg>' +
+    '<div class="trend-labels">' + labels + '</div>';
+}
 
+const configs = {
+  overview: {
+    title: '经营总览',
+    files: ['overview.csv'],
+    kpis: c => [
+      ['商品成交额', money(sum(c.rows['overview.csv'], 'goods_amount'))],
+      ['成交订单', fmt(sum(c.rows['overview.csv'], 'order_count'))],
+      [c.month === 'all' ? '买家数（全窗口去重）' : '买家数（当月去重）',
+        fmt(c.month === 'all' ? c.summary.buyer_count_distinct : sum(c.rows['overview.csv'], 'buyer_count'))],
+      ['客单价（加权）', money(ratio(c.rows['overview.csv'], 'goods_amount', 'order_count'))],
+    ],
+    charts: c => [
+      { title: '月度商品成交额', html: vBars(c.rows['overview.csv'], 'goods_amount', money) },
+      { title: '月度订单量', html: vBars(c.rows['overview.csv'], 'order_count', fmt) },
+    ],
+    trend: {
+      title: '月度客单价趋势', file: 'overview.csv',
+      value: rows => ratio(rows, 'goods_amount', 'order_count'), label: money,
+    },
+  },
+  commercial: {
+    title: '商品与商家',
+    files: ['category.csv', 'seller.csv'],
+    kpis: c => [
+      ['商品成交额', money(sum(c.rows['category.csv'], 'goods_amount'))],
+      ['类目数', fmt(distinct(c.rows['category.csv'], 'category_label'))],
+      ['商家数', fmt(c.month === 'all' ? c.summary.seller_count : distinct(c.rows['seller.csv'], 'seller_id'))],
+      ['商家准时率', pct(ratio(c.rows['seller.csv'], 'ontime_order_count', 'eligible_order_count'))],
+    ],
+    charts: c => [
+      { title: '类目成交额 Top 10', html: hBars(agg(c.rows['category.csv'], 'category_label', 'goods_amount'), 10, money) },
+      { title: '商家成交额 Top 10', html: hBars(agg(c.rows['seller.csv'], 'seller_id', 'goods_amount'), 10, money) },
+      { title: '商家准时率 Top 10', html: hBars(aggRatio(c.rows['seller.csv'], 'seller_id', 'ontime_order_count', 'eligible_order_count'), 10, pct) },
+    ],
+    trend: {
+      title: '月度商品成交额趋势', file: 'seller.csv',
+      value: rows => sum(rows, 'goods_amount'), label: money,
+    },
+  },
+  customer: {
+    title: '用户与支付',
+    files: ['user.csv', 'payment.csv'],
+    kpis: c => [
+      [c.month === 'all' ? '复购买家（全窗口去重）' : '复购买家（当月）',
+        fmt(c.month === 'all' ? c.summary.repeat_buyers_full_window : sum(c.rows['user.csv'], 'repeat_buyers'))],
+      [c.month === 'all' ? '回流买家（全窗口去重）' : '回流买家（当月）',
+        fmt(c.month === 'all' ? c.summary.returning_buyers_full_window : sum(c.rows['user.csv'], 'returning_buyers'))],
+      ['支付金额', money(sum(c.rows['payment.csv'], 'payment_amount'))],
+      ['支付笔数', fmt(sum(c.rows['payment.csv'], 'payment_count'))],
+    ],
+    charts: c => [
+      { title: '月度复购买家', html: vBars(c.rows['user.csv'], 'repeat_buyers', fmt) },
+      { title: '支付方式金额', html: hBars(agg(c.rows['payment.csv'], 'payment_type', 'payment_amount'), 10, money) },
+      { title: '支付方式笔数', html: hBars(agg(c.rows['payment.csv'], 'payment_type', 'payment_count'), 10, fmt) },
+    ],
+    trend: {
+      title: '月度支付金额趋势', file: 'payment.csv',
+      value: rows => sum(rows, 'payment_amount'), label: money,
+    },
+  },
+  fulfillment: {
+    title: '物流履约',
+    files: ['fulfillment.csv'],
+    kpis: c => {
+      const f = c.rows['fulfillment.csv'];
+      const eligible = sum(f, 'eligible_order_count');
+      return [
+        ['覆盖州数', fmt(distinct(f, 'customer_state'))],
+        ['准时率', pct(ratio(f, 'ontime_order_count', 'eligible_order_count'))],
+        ['订单量', fmt(sum(f, 'order_count'))],
+        ['平均配送天数', eligible ? days(sum(f, 'delivery_seconds_sum') / eligible / 86400) : '—'],
+      ];
+    },
+    charts: c => [
+      { title: '州准时率 Top 10', html: hBars(aggRatio(c.rows['fulfillment.csv'], 'customer_state', 'ontime_order_count', 'eligible_order_count'), 10, pct) },
+      { title: '州订单量 Top 10', html: hBars(agg(c.rows['fulfillment.csv'], 'customer_state', 'order_count'), 10, fmt) },
+    ],
+    trend: {
+      title: '月度准时率趋势', file: 'fulfillment.csv',
+      value: rows => ratio(rows, 'ontime_order_count', 'eligible_order_count'), label: pct,
+    },
+  },
+};
+
+function showError(err) {
+  console.error(err);
+  const panel = document.getElementById(activeTab);
+  if (panel) {
+    panel.innerHTML = '<article class="card"><h2>看板加载失败</h2><p class="muted">' +
+      esc(String((err && err.message) || err)) + '</p></article>';
+  }
+}
+
+async function render(key) {
+  activeTab = key;
+  const c = configs[key];
+  const full = {};
+  for (const f of c.files) full[f] = await load(f);
+  const rows = {};
+  for (const f of c.files) {
+    rows[f] = selectedMonth === 'all' ? full[f] : full[f].filter(r => !r.order_month || r.order_month === selectedMonth);
+  }
+  const ctx = { rows, full, summary, month: selectedMonth };
+  const kpis = c.kpis(ctx).map(([label, value]) =>
+    '<article class="card"><div class="muted">' + label + '</div><div class="kpi-value">' + value + '</div></article>'
+  ).join('');
+  const charts = c.charts(ctx).map(ch =>
+    '<article class="card chart"><h2>' + ch.title + '</h2>' + ch.html + '</article>'
+  ).join('');
+  const trend = '<article class="card chart wide"><div class="chart-head"><h2>' + c.trend.title +
+    '</h2><span>点击节点筛选月份</span></div>' + trendSvg(full[c.trend.file], c.trend) + '</article>';
+  const panel = document.getElementById(key);
+  panel.innerHTML = '<h2 style="color:var(--teal)">' + c.title + '</h2><div class="kpis">' +
+    kpis + '</div><div class="charts">' + trend + charts + '</div>';
+  panel.querySelectorAll('.trend-point').forEach(pt => {
+    pt.addEventListener('click', () => {
+      selectedMonth = pt.dataset.month;
+      document.getElementById('monthFilter').value = selectedMonth;
+      render(activeTab).catch(showError);
+    });
+  });
+}
+
+async function init() {
+  const res = await fetch(DATA + 'summary.json');
+  if (!res.ok) throw new Error('加载失败: summary.json (' + res.status + ')');
+  summary = await res.json();
+  const sel = document.getElementById('monthFilter');
+  sel.innerHTML = '<option value="all">全部月份</option>' +
+    summary.months.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('');
+  sel.addEventListener('change', () => {
+    selectedMonth = sel.value;
+    render(activeTab).catch(showError);
+  });
+  document.getElementById('resetFilter').addEventListener('click', () => {
+    selectedMonth = 'all';
+    sel.value = 'all';
+    render(activeTab).catch(showError);
+  });
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+      render(b.dataset.tab).catch(showError);
+    });
+  });
+  await render('overview');
+}
+
+init().catch(showError);
+</script>
+</body>
+</html>

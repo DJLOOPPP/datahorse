@@ -2,7 +2,7 @@
 
 ## 通用设置
 
-- 工作簿由脚本生成：`scripts/build_tableau_theme_workbooks.py`（6 主题）与 `scripts/phase6_make_twb.py`（汇总入口）；数据源连接 `data/tableau/olist_ads_*.csv`（相对路径），无桥接文件。
+- 工作簿由脚本生成：`scripts/build_tableau_theme_workbooks.py`（6 个主题按业务流程合并为 4 个业务工作簿：overview / commercial / customer / fulfillment）与 `scripts/phase6_make_twb.py`（汇总入口）；数据源连接 `data/tableau/olist_ads_*.csv`（相对路径），无桥接文件。
 - 日期轴统一使用 `order_month_date`（日期类型，每月 1 日）。
 - 金额字段默认聚合 `SUM`；金额保留两位小数（R$），比率显示 0.0%（数据层格式）。
 - 比例字段用 `SUM(分子)/SUM(分母)`，跨月比率用 `{FIXED [order_month_date] : SUM(字段)}` 做同月分母；禁止直接 `AVG(avg_*)` 或 `SUM(ratio)`。

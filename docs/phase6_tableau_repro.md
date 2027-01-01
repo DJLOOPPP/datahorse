@@ -26,8 +26,8 @@ D:\anaconda\python.exe scripts\phase6_check.py
 
 1. 关闭旧的 Tableau 进程，双击或用 `tableau.exe <twb 路径>` 打开：
    - 汇总入口：`reports/phase6/Olist-Commerce-DW.twb`
-   - 主题工作簿：`reports/phase6/workbooks/Olist-Commerce-DW_overview.twb` 等六个
-2. 首次打开会先显示“经营总览”仪表板；检查底部标签栏（根入口 42 个工作表与 6 个仪表板；每个主题工作簿 7 个工作表：4 个 KPI 卡 + 3 个图表）。
+   - 业务工作簿（4 个）：`reports/phase6/workbooks/Olist-Commerce-DW_overview.twb`（经营总览）、`Olist-Commerce-DW_commercial.twb`（商品类目 + 商家绩效）、`Olist-Commerce-DW_customer.twb`（用户复购 + 支付结构）、`Olist-Commerce-DW_fulfillment.twb`（物流履约）
+2. 首次打开会先显示“经营总览”仪表板；检查底部标签栏（根入口 42 个工作表与 6 个仪表板；每个主题 7 个工作表：4 个 KPI 卡 + 3 个图表；合并工作簿含 2 个主题即 14 个工作表 / 2 个仪表板）。
 3. 核查 Tableau 日志：`C:\Users\q1327\Documents\我的 Tableau 存储库\日志\log.txt`（当前日志文件名，历史为 `log_*.txt`）中 `end-workspace.open-workbook` 的 `rk` 为 `ok`，并查看 `qp-batch-summary` 无查询错误。
 4. 经营总览应为：顶部青绿标题条与 4 个 KPI 卡（商品成交额 R$ 13,181,027.13、成交订单 96,211、月度买家合计 94,930、客单价（加权）137.00）以及 3 张月度趋势图（商品成交额为面积图，订单量与客单价为柱形图）；全窗口去重买家 93,104 在“用户复购”页展示。
 

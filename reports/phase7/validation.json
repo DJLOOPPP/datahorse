@@ -60,42 +60,68 @@
       "equals_hive_mysql": true
     }
   },
-  "tableau_theme_workbooks": [
+  "tableau_workbooks": [
     {
-      "theme": "overview",
+      "group": "overview",
+      "themes": [
+        "overview"
+      ],
       "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_overview.twb",
-      "csv": "olist_ads_overview_month.csv",
-      "rows": 20
+      "datasources": [
+        {
+          "csv": "olist_ads_overview_month.csv",
+          "rows": 20
+        }
+      ]
     },
     {
-      "theme": "category",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_category.twb",
-      "csv": "olist_ads_category_month.csv",
-      "rows": 1241
+      "group": "commercial",
+      "themes": [
+        "category",
+        "seller"
+      ],
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_commercial.twb",
+      "datasources": [
+        {
+          "csv": "olist_ads_category_month.csv",
+          "rows": 1241
+        },
+        {
+          "csv": "olist_ads_seller_month.csv",
+          "rows": 15938
+        }
+      ]
     },
     {
-      "theme": "user",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_user.twb",
-      "csv": "olist_ads_user_month.csv",
-      "rows": 94930
+      "group": "customer",
+      "themes": [
+        "user",
+        "payment"
+      ],
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_customer.twb",
+      "datasources": [
+        {
+          "csv": "olist_ads_user_month.csv",
+          "rows": 94930
+        },
+        {
+          "csv": "olist_ads_payment_month.csv",
+          "rows": 80
+        }
+      ]
     },
     {
-      "theme": "seller",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_seller.twb",
-      "csv": "olist_ads_seller_month.csv",
-      "rows": 15938
-    },
-    {
-      "theme": "fulfillment",
+      "group": "fulfillment",
+      "themes": [
+        "fulfillment"
+      ],
       "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_fulfillment.twb",
-      "csv": "olist_ads_fulfillment_month.csv",
-      "rows": 533
-    },
-    {
-      "theme": "payment",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_payment.twb",
-      "csv": "olist_ads_payment_month.csv",
-      "rows": 80
+      "datasources": [
+        {
+          "csv": "olist_ads_fulfillment_month.csv",
+          "rows": 533
+        }
+      ]
     }
   ],
   "root_workbook": {
@@ -103,10 +129,10 @@
     "datasources": [
       "olist_ads_overview_month.csv",
       "olist_ads_category_month.csv",
-      "olist_ads_user_month.csv",
       "olist_ads_seller_month.csv",
-      "olist_ads_fulfillment_month.csv",
-      "olist_ads_payment_month.csv"
+      "olist_ads_user_month.csv",
+      "olist_ads_payment_month.csv",
+      "olist_ads_fulfillment_month.csv"
     ]
   },
   "tableau_open_verified": true,

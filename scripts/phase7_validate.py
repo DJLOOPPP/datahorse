@@ -26,7 +26,10 @@ EXPECTED = {
     "olist_ads_reconciliation_order.csv": 99441,
     "olist_ads_reconciliation_summary.csv": 188,
 }
-THEMES = ["overview", "category", "user", "seller", "fulfillment", "payment"]
+# 与工作簿生成脚本共享分组定义：4 个业务工作簿 = overview / commercial / customer / fulfillment
+from build_tableau_theme_workbooks import WORKBOOK_GROUPS
+
+THEMES = [slug for _, slugs in WORKBOOK_GROUPS for slug in slugs]
 
 
 def read_csv(path):
@@ -101,18 +104,20 @@ def main():
     expected_root = [f"olist_ads_{t}_month.csv" for t in THEMES]
     if root_files != expected_root:
         raise SystemExit(f"root workbook datasources {root_files} != {expected_root}")
-    theme_books = []
-    for theme in THEMES:
-        twb = P6 / "workbooks" / f"Olist-Commerce-DW_{theme}.twb"
+    group_books = []
+    for group, slugs in WORKBOOK_GROUPS:
+        twb = P6 / "workbooks" / f"Olist-Commerce-DW_{group}.twb"
         files = datasource_csvs(twb)
-        expected_csv = f"olist_ads_{theme}_month.csv"
-        if files != [expected_csv]:
-            raise SystemExit(f"{twb.name}: datasource {files} != [{expected_csv}]")
-        theme_books.append({
-            "theme": theme,
+        expected_csv = [f"olist_ads_{s}_month.csv" for s in slugs]
+        if files != expected_csv:
+            raise SystemExit(f"{twb.name}: datasource {files} != {expected_csv}")
+        group_books.append({
+            "group": group,
+            "themes": slugs,
             "workbook": str(twb.relative_to(ROOT)).replace("\\", "/"),
-            "csv": expected_csv,
-            "rows": EXPECTED[expected_csv],
+            "datasources": [
+                {"csv": csv_name, "rows": EXPECTED[csv_name]} for csv_name in expected_csv
+            ],
         })
         print(f"PASS {twb.name} -> {expected_csv}")
 
@@ -120,7 +125,7 @@ def main():
         "stage": "phase7",
         "source_rows": {k: v["rows"] for k, v in results.items()},
         "source_files": results,
-        "tableau_theme_workbooks": theme_books,
+        "tableau_workbooks": group_books,
         "root_workbook": {
             "workbook": "reports/phase6/Olist-Commerce-DW.twb",
             "datasources": root_files,

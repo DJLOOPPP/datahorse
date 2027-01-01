@@ -1,6 +1,6 @@
 # Tableau 看板设计与验收
 
-> 状态说明（2026-12-27）：本文件是阶段二设计基线（目标 6 个仪表板、MySQL 报表库等）。当前实际交付见 `docs/phase7.md`、`docs/phase6.md` 与 `reports/phase7/dashboard_acceptance.csv`：已实现阶段三至七（MySQL 业务库/DWS/ADS/Tableau 工作簿），Tableau 工作簿当前通过 CSV 数据层（`data/tableau`）连接而非直连 MySQL；六个主题各有 7 个工作表（4 个 KPI 卡 + 3 个图表）和 1 个仪表板，已实现 KPI 卡顶栏、Top N 排名、点阵月度明细与青绿主题美化；地图、热力图、月份筛选联动、跨页跳转、对账主题工作簿尚未全部实现。下列验收数值为原始 CSV/阶段五复算基线，已完成的核心数值已与 Hive/MySQL/CSV 核对（商品成交额 13,181,027.13、订单 96,211、买家 93,104、准时 89,672/96,203、复购 2,789、对账 98,089/576/775/1）。
+> 状态说明（2027-01-01 更新）：本文件是阶段二设计基线（目标 6 个仪表板、MySQL 报表库等）。当前实际交付见 `docs/phase7.md`、`docs/phase6.md` 与 `reports/phase7/dashboard_acceptance.csv`：已实现阶段三至七（MySQL 业务库/DWS/ADS/Tableau 工作簿），Tableau 工作簿当前通过 CSV 数据层（`data/tableau`）连接而非直连 MySQL；六个主题各有 7 个工作表（4 个 KPI 卡 + 3 个图表）和 1 个仪表板，按业务流程合并为 4 个业务工作簿（overview / commercial / customer / fulfillment），另提供浏览器看板 `reports/tableau/index.html`（同源 CSV，交互式四主题页，发布到 GitHub Pages）；已实现 KPI 卡顶栏、Top N 排名、点阵月度明细与青绿主题美化；地图、热力图、月份筛选联动、跨页跳转、对账主题工作簿尚未全部实现。下列验收数值为原始 CSV/阶段五复算基线，已完成的核心数值已与 Hive/MySQL/CSV 核对（商品成交额 13,181,027.13、订单 96,211、买家 93,104、准时 89,672/96,203、复购 2,789、对账 98,089/576/775/1）。
 
 工作簿计划使用 6 个仪表板。下列数据集为逻辑接口，后续建模时落实。D 表示最终状态为 delivered 的订单。金额用 R$ 两位小数，比例显示两位百分数。图表展示的参考值取原始 CSV，未连接数据库。
 

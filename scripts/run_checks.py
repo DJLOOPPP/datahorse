@@ -8,6 +8,8 @@
 5. reports/**/*.html 本地链接存在性
 6. README.md、docs/*.md 相对链接存在性
 7. reports/phase6/screenshots 7 张截图存在且分辨率达标
+8. reports/tableau/index.html 内联 JS 语法（node --check，node 不可用时跳过）
+9. 浏览器看板数据 reports/tableau/data 与 summary.json 口径一致、商家 ID 已匿名化
 
 用法：D:\\anaconda\\python.exe scripts\\run_checks.py
 任一项失败返回非零退出码。
@@ -18,9 +20,11 @@ import ast
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
@@ -162,6 +166,140 @@ def check_screenshots():
     return True
 
 
+def check_js_syntax():
+    node = shutil.which("node")
+    if not node:
+        print("[SKIP] JS 语法: 未找到 node")
+        return True
+    html = ROOT / "reports" / "tableau" / "index.html"
+    if not html.exists():
+        print("[FAIL] JS 语法: 缺少 reports/tableau/index.html")
+        return False
+    blocks = re.findall(r"<script[^>]*>(.*?)</script>", html.read_text(encoding="utf-8"), re.S)
+    inline = [b for b in blocks if b.strip()]
+    if not inline:
+        print("[FAIL] JS 语法: index.html 未找到内联脚本")
+        return False
+    for i, block in enumerate(inline, 1):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
+            handle.write(block)
+            tmp = Path(handle.name)
+        try:
+            proc = subprocess.run([node, "--check", str(tmp)], capture_output=True,
+                                  text=True, encoding="utf-8", errors="replace")
+        finally:
+            tmp.unlink(missing_ok=True)
+        if proc.returncode != 0:
+            print(f"[FAIL] JS 语法: 内联脚本 #{i}")
+            print((proc.stderr or proc.stdout or "")[-1500:])
+            return False
+    print(f"[PASS] JS 语法: {len(inline)} 段内联脚本")
+    return True
+
+
+def check_browser_data():
+    src = ROOT / "data" / "tableau"
+    out = ROOT / "reports" / "tableau" / "data"
+    problems = []
+
+    def load_csv(path):
+        import csv
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    def num(rows, key):
+        total = 0.0
+        for row in rows:
+            try:
+                total += float(row.get(key) or 0)
+            except (TypeError, ValueError):
+                pass
+        return total
+
+    try:
+        summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+        overview = load_csv(src / "olist_ads_overview_month.csv")
+        category = load_csv(src / "olist_ads_category_month.csv")
+        seller = load_csv(src / "olist_ads_seller_month.csv")
+        user = load_csv(src / "olist_ads_user_month.csv")
+        payment = load_csv(src / "olist_ads_payment_month.csv")
+        fulfillment = load_csv(src / "olist_ads_fulfillment_month.csv")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[FAIL] 浏览器看板数据: {exc}")
+        return False
+
+    expected_counts = {
+        "overview.csv": len(overview), "category.csv": len(category),
+        "seller.csv": len(seller), "user.csv": len({r["order_month"] for r in user}),
+        "payment.csv": len(payment), "fulfillment.csv": len(fulfillment),
+    }
+    for name, expected in expected_counts.items():
+        path = out / name
+        if not path.exists():
+            problems.append(f"缺少 {name}")
+            continue
+        rows = load_csv(path)
+        if len(rows) != expected:
+            problems.append(f"{name} 行数 {len(rows)} != {expected}")
+
+    goods = num(overview, "goods_amount")
+    orders = num(overview, "order_count")
+    payment_amount = num(payment, "payment_amount")
+    payment_count = num(payment, "payment_count")
+    eligible = num(fulfillment, "eligible_order_count")
+    ontime = num(fulfillment, "ontime_order_count")
+    delivery = num(fulfillment, "delivery_seconds_sum")
+    expected_summary = {
+        "goods_amount": round(goods, 2),
+        "order_count": round(orders),
+        "buyer_count_distinct": len({r["customer_unique_id"] for r in user}),
+        "repeat_buyers_full_window": len(
+            {r["customer_unique_id"] for r in user if r["is_period_repeat_buyer"] == "1"}),
+        "returning_buyers_full_window": len(
+            {r["customer_unique_id"] for r in user if r["is_returning_buyer"] == "1"}),
+        "category_count": len({r["category_label"] for r in category}),
+        "seller_count": len({r["seller_id"] for r in seller}),
+        "state_count": len({r["customer_state"] for r in fulfillment}),
+        "payment_type_count": len({r["payment_type"] for r in payment}),
+        "payment_amount": round(payment_amount, 2),
+        "payment_count": round(payment_count),
+        "ontime_orders": round(ontime),
+        "eligible_orders": round(eligible),
+        "avg_delivery_days": round(delivery / eligible / 86400, 2) if eligible else None,
+    }
+    for key, value in expected_summary.items():
+        actual = summary.get(key)
+        if isinstance(value, float) and isinstance(actual, (int, float)):
+            if abs(actual - value) > 0.01:
+                problems.append(f"summary.{key}={actual} != {value}")
+        elif actual != value:
+            problems.append(f"summary.{key}={actual} != {value}")
+
+    if summary.get("months") != [r["order_month"] for r in overview]:
+        problems.append("summary.months 与 overview 月份不一致")
+
+    seller_out = out / "seller.csv"
+    if seller_out.exists():
+        rows = load_csv(seller_out)
+        bad = [r["seller_id"] for r in rows if not re.fullmatch(r"Seller \d+", r["seller_id"])]
+        if bad:
+            problems.append(f"seller.csv 存在未匿名化商家 ID: {bad[:3]}")
+        if abs(num(rows, "goods_amount") - num(seller, "goods_amount")) > 0.01:
+            problems.append("seller.csv 成交额合计与 ADS 商家表不一致")
+        if abs(num(rows, "ontime_order_count") - num(seller, "ontime_order_count")) > 0.5:
+            problems.append("seller.csv 准时订单合计与 ADS 商家表不一致")
+        if abs(num(rows, "eligible_order_count") - num(seller, "eligible_order_count")) > 0.5:
+            problems.append("seller.csv 有效时效订单合计与 ADS 商家表不一致")
+
+    if problems:
+        print("[FAIL] 浏览器看板数据:")
+        for item in problems:
+            print("  -", item)
+        return False
+    print("[PASS] 浏览器看板数据: 6 张 CSV + summary.json 与 ADS 口径一致，商家 ID 已匿名化")
+    return True
+
+
 def main():
     ok = True
     ok &= check_python_syntax()
@@ -171,6 +309,8 @@ def main():
     ok &= check_html_links()
     ok &= check_markdown_links()
     ok &= check_screenshots()
+    ok &= check_js_syntax()
+    ok &= check_browser_data()
     print("ALL CHECKS PASS" if ok else "CHECKS FAILED")
     return 0 if ok else 1
 

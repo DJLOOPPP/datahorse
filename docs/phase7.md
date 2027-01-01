@@ -12,7 +12,8 @@
 ## 当前交付入口
 
 - 项目入口：`reports/phase7/index.html`
-- 四个业务工作簿：`reports/phase6/workbooks/`
+- 浏览器看板：`reports/tableau/index.html`（交互式四个主题页，GitHub Pages 同步发布）
+- 四个业务工作簿：`reports/phase6/workbooks/`（overview / commercial / customer / fulfillment 分组）
 - 汇总入口：`reports/phase6/Olist-Commerce-DW.twb`
 - Tableau 数据层：`data/tableau/`
 - 制作步骤与正确公式：`docs/phase7_tableau_build_steps.md`
@@ -28,7 +29,7 @@ D:\anaconda\python.exe scripts\phase6_check.py
 D:\anaconda\python.exe scripts\phase7_validate.py
 ```
 
-`phase6_check.py` 校验根工作簿 6 数据源 / 42 工作表 / 6 仪表板、主题工作簿 1 / 7 / 1（4 个 KPI 卡 + 3 个图表）、CSV 存在性、行数与核心校验值；`phase7_validate.py` 校验 UTF-8 无 BOM、表头（含 `order_month_date`）、行数、工作簿→CSV 映射与无桥接引用。
+`phase6_check.py` 校验根工作簿 6 数据源 / 42 工作表 / 6 仪表板、4 个分组业务工作簿（overview 与 fulfillment 各 1 数据源 / 7 工作表 / 1 仪表板，commercial 与 customer 各 2 数据源 / 14 工作表 / 2 仪表板，每个主题 4 个 KPI 卡 + 3 个图表）、CSV 存在性、行数与核心校验值；`phase7_validate.py` 校验 UTF-8 无 BOM、表头（含 `order_month_date`）、行数、工作簿→CSV 映射（按分组）与无桥接引用。
 
 ## 尚未完成 / 下一步
 

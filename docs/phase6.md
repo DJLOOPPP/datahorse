@@ -7,7 +7,7 @@
 ## 当前交付
 
 - [Olist-Commerce-DW.twb](../reports/phase6/Olist-Commerce-DW.twb)（Tableau Desktop 2026.3）：6 个数据源、42 个工作表、6 个仪表板，数据源为 `data/tableau` 下 6 张经营主题 CSV（相对目录 `../../data/tableau`）。
-- 四个业务工作簿位于 `reports/phase6/workbooks/`：每个 1 个数据源、7 个工作表（4 个 KPI 卡 + 3 个图表）、1 个仪表板，数据源为 `data/tableau` 下对应 CSV（相对目录 `../../../data/tableau`）：
+- 四个业务工作簿位于 `reports/phase6/workbooks/`，按业务流程合并主题：`Olist-Commerce-DW_overview.twb`（经营总览，1 数据源 / 7 工作表 / 1 仪表板）、`Olist-Commerce-DW_commercial.twb`（商品类目 + 商家绩效，2 数据源 / 14 工作表 / 2 仪表板）、`Olist-Commerce-DW_customer.twb`（用户复购 + 支付结构，2 数据源 / 14 工作表 / 2 仪表板）、`Olist-Commerce-DW_fulfillment.twb`（物流履约，1 数据源 / 7 工作表 / 1 仪表板）。每个主题仍是 7 个工作表（4 个 KPI 卡 + 3 个图表），数据源为 `data/tableau` 下对应 CSV（相对目录 `../../../data/tableau`）：
   - 经营总览：KPI 卡（商品成交额、成交订单、月度买家合计、客单价（加权））；月度商品成交额、月度订单量、月度客单价；仪表板“经营总览”。
   - 商品类目：KPI 卡（商品成交额、类目数、头部类目成交额、覆盖月数）；类目成交额排名、类目贡献率排名（计算字段 `类目贡献率（全期）`）、类目月度明细（点阵图，展示成交额 Top12 类目 × 20 个月）；仪表板“商品类目”。
   - 用户复购：KPI 卡（月度复购买家合计、回流买家合计、全窗口复购买家、去重买家数）；月度复购买家、首购群成交额、首购群订单量；仪表板“用户复购”。
