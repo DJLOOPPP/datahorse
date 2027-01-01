@@ -19,7 +19,7 @@ write('category.csv',['category_label','goods_amount','order_count'],[{'category
 rows=read('olist_ads_seller_month.csv'); agg=defaultdict(lambda:[0,0,0])
 for r in rows: agg[r['seller_id']][0]+=float(r.get('goods_amount') or 0);agg[r['seller_id']][1]+=float(r.get('ontime_order_count') or 0);agg[r['seller_id']][2]+=float(r.get('eligible_order_count') or 0)
 ordered=sorted(agg.items(),key=lambda x:x[1][0],reverse=True)[:100]
-write('seller.csv',['seller_id','goods_amount','ontime_order_count','eligible_order_count'],[{'seller_id':f'Seller {i+1:03d}','goods_amount':round(v[1][0],2),'ontime_order_count':round(v[1][1]),'eligible_order_count':round(v[1][2])} for i,(_,v) in enumerate(ordered)])
+write('seller.csv',['seller_id','goods_amount','ontime_order_count','eligible_order_count'],[{'seller_id':f'Seller {i+1:03d}','goods_amount':round(v[0],2),'ontime_order_count':round(v[1]),'eligible_order_count':round(v[2])} for i,(_,v) in enumerate(ordered)])
 rows=read('olist_ads_user_month.csv'); agg=defaultdict(lambda:[0,0])
 for r in rows: agg[r['order_month']][0]+=float(r.get('is_repeat_buyer') or 0);agg[r['order_month']][1]+=float(r.get('is_returning_buyer') or 0)
 write('user.csv',['order_month','is_repeat_buyer','is_returning_buyer'],[{'order_month':k,'is_repeat_buyer':round(v[0]),'is_returning_buyer':round(v[1])} for k,v in sorted(agg.items())])
@@ -29,3 +29,4 @@ write('payment.csv',['payment_type','payment_amount','payment_count'],[{'payment
 rows=read('olist_ads_fulfillment_month.csv'); agg=defaultdict(lambda:[0,0,0])
 for r in rows: agg[r['customer_state']][0]+=float(r.get('ontime_order_count') or 0);agg[r['customer_state']][1]+=float(r.get('eligible_order_count') or 0);agg[r['customer_state']][2]+=float(r.get('order_count') or 0)
 write('fulfillment.csv',['customer_state','ontime_order_count','eligible_order_count','order_count'],[{'customer_state':k,'ontime_order_count':round(v[0]),'eligible_order_count':round(v[1]),'order_count':round(v[2])} for k,v in agg.items()])
+

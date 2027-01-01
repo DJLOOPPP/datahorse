@@ -1,0 +1,5 @@
+payment_type,payment_amount,payment_count
+boleto,2762300.8,19140
+credit_card,12063100.59,74376
+debit_card,208179.39,1484
+voucher,342294.66,5473
