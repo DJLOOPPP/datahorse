@@ -23,7 +23,11 @@ const trendExpr={overview:"goods_amount",commercial:"goods_amount",customer:"is_
 function enhancedTrend(rows,expr){const g={};for(const r of rows){const k=r.order_month||'';if(k)g[k]=(g[k]||0)+value([r],expr)}const a=Object.entries(g).sort((x,y)=>x[0].localeCompare(y[0]));const max=Math.max(...a.map(x=>x[1]),1);const pts=a.map((x,i)=>`${20+i*560/Math.max(a.length-1,1)},${190-(x[1]/max)*160}`).join(' ');return `<svg class="trend-svg" viewBox="0 0 600 220"><polyline points="${pts}" fill="none" stroke="#d86628" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${a.map((x,i)=>`<circle class="trend-point" data-month="${x[0]}" cx="${20+i*560/Math.max(a.length-1,1)}" cy="${190-(x[1]/max)*160}" r="5"><title>${x[0]} ${fmt(x[1])}</title></circle>`).join('')}</svg><div class="trend-labels">${a.filter((_,i)=>i%Math.max(1,Math.ceil(a.length/8))===0).map(x=>`<span>${x[0]}</span>`).join('')}</div>`}
 const baseRender=render;
 render=async function(key){await baseRender(key);const panel=document.getElementById(key);const c=configs[key];const rows=(await Promise.all(c.files.map(load))).flat().filter(r=>selectedMonth==='all'||!r.order_month||r.order_month===selectedMonth);const trend=document.createElement('article');trend.className='card chart wide';trend.innerHTML='<div class="chart-head"><h2>月度趋势</h2><span>点击节点筛选月份</span></div>'+enhancedTrend(rows,trendExpr[key]||'goods_amount');panel.querySelector('.charts').prepend(trend);panel.querySelectorAll('.trend-point').forEach(x=>x.onclick=()=>{selectedMonth=x.dataset.month;document.getElementById('monthFilter').value=selectedMonth;render(key).catch(showError)})};render('overview').catch(showError);
+</script><script>
+// 使用已生成的面板内容进行稳定切换，避免异步渲染异常影响页面显示
+for(const b of document.querySelectorAll('.tabs button')){b.onclick=()=>{for(const x of document.querySelectorAll('.tabs button'))x.classList.remove('active');for(const x of document.querySelectorAll('.panel'))x.classList.remove('active');b.classList.add('active');const panel=document.getElementById(b.dataset.tab);if(panel)panel.classList.add('active')}}
 </script></body></html>
+
 
 
 
