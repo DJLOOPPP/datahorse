@@ -1,0 +1,9 @@
+dashboard,file,grain,primary_key,rows,source
+经营总览,olist_ads_overview_month.csv,月度,order_month,20,reports/phase5/ads_overview_month.csv
+商品类目,olist_ads_category_month.csv,月份×类目,"order_month,category_label",1241,reports/phase5/ads_category_month.csv
+用户复购,olist_ads_user_month.csv,用户×月份,"customer_unique_id,order_month",94930,reports/phase5/ads_user_month.csv
+商家绩效,olist_ads_seller_month.csv,商家×月份,"order_month,seller_id",15938,reports/phase5/ads_seller_month.csv
+物流履约,olist_ads_fulfillment_month.csv,月份×客户州,"order_month,customer_state",533,reports/phase5/ads_fulfillment_month.csv
+支付结构,olist_ads_payment_month.csv,月份×支付方式,"order_month,payment_type",80,reports/phase5/ads_payment_month.csv
+订单对账,olist_ads_reconciliation_order.csv,订单,order_id,99441,reports/phase5/ads_reconciliation_order.csv
+对账汇总,olist_ads_reconciliation_summary.csv,月份×订单状态×匹配状态,"order_month,order_status,match_status",188,reports/phase5/ads_reconciliation_summary.csv

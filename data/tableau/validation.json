@@ -1,0 +1,18 @@
+{
+  "generated_by": "scripts/build_tableau_data.py",
+  "encoding": "UTF-8",
+  "sources": {
+    "olist_ads_overview_month.csv": 20,
+    "olist_ads_category_month.csv": 1241,
+    "olist_ads_user_month.csv": 94930,
+    "olist_ads_seller_month.csv": 15938,
+    "olist_ads_fulfillment_month.csv": 533,
+    "olist_ads_payment_month.csv": 80,
+    "olist_ads_reconciliation_order.csv": 99441,
+    "olist_ads_reconciliation_summary.csv": 188
+  },
+  "source_rows_equal_to_phase5": true,
+  "date_field_added": "order_month_date",
+  "money_format": "decimal with 2 places",
+  "rate_format": "decimal with 6 places"
+}

@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olist · 经营分析设计评审</title>
+<style>
+*{box-sizing:border-box}body{background:#eff3f6;color:#152f42;font:15px/1.72 "Microsoft YaHei",sans-serif;margin:0}main,.wrap{width:min(1140px,94%);margin:auto}
+.hero{background:#102f43;color:white;padding:35px 0 28px}.hero small{color:#8fe2d2;letter-spacing:2px}h1{font-size:30px;line-height:1.4}h2{font-size:21px;margin:10px 0}h3{font-size:14px;margin:0 0 10px}a{color:#0b6b68;text-decoration:none}a:hover{text-decoration:underline}
+nav{background:white;padding:12px 0;border-bottom:1px solid #ccd9e1;position:sticky;top:0;z-index:2}nav .wrap{display:flex;gap:8px 24px;flex-wrap:wrap}
+section{padding:24px 30px;background:white;border-radius:14px;box-shadow:0 3px 12px #19374d09;scroll-margin-top:76px;margin:20px 0}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #deebef;margin-bottom:22px;flex-wrap:wrap}small,aside p{color:#526a79}
+.split{display:grid;grid-template-columns:32% 1fr;gap:5%;align-items:center;margin-bottom:22px}aside{background:#f1f8f7;padding:20px;border-radius:10px}b{display:block;font-size:clamp(21px,2vw,29px);color:#076d63}aside p{font-size:13px;margin-bottom:0}
+article{min-width:0}.row{display:grid;grid-template-columns:minmax(60px,30%) 1fr 130px;gap:12px;align-items:center;margin:6px 0;font-size:13px}.row span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}strong{text-align:right;font-variant-numeric:tabular-nums}.track{background:#eef3f6}i{display:block;background:#13877c;height:12px;border-radius:2px}#d5 .row:nth-child(n+3) i,#d6 i{background:#ba6529}
+.trend{display:flex;height:148px;gap:1%;align-items:end}.trend div{width:4%;height:100%;display:flex;flex-direction:column;justify-content:end}.trend i:hover{background:#dd823b}.trend small{height:20px;font-size:11px;white-space:nowrap}
+summary{cursor:pointer;color:#0b6b68;font-weight:bold}details{border-top:1px solid #e4ecef;padding-top:14px}.scroll,pre,#req{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid #dae5eb}th{background:#173b50;color:white;white-space:nowrap}td{min-width:78px}#dict td:nth-child(n+3):nth-child(-n+6){min-width:150px}#bus td{white-space:nowrap}tr:nth-child(even){background:#f5f8fa}input{padding:10px;border:1px solid #abc1cb;border-radius:6px;width:min(100%,400px);margin-bottom:14px}
+@media(max-width:800px){.split{display:block}article{margin-top:16px}section{padding:16px}nav{position:static}.row{grid-template-columns:26% 1fr 108px;gap:6px;font-size:12px}h1{font-size:24px}}
+@media print{nav,input{display:none}section{break-inside:avoid}.scroll{overflow:visible}*{print-color-adjust:exact}}
+</style><body><div class="hero"><div class="wrap"><small>OLIST　 /　 02　 /　 方案评审</small><h1>电商经营分析 · 六张看板设计</h1>每页选取一张真实数据样图。下方可展开交互设计与验收标准。当前为离线预览，尚未连接 Tableau。</div></div><nav><div class="wrap"><a href="#d1">经营总览</a><a href="#d2">商品与类目</a><a href="#d3">用户与复购</a><a href="#d4">商家绩效</a><a href="#d5">履约与评价</a><a href="#d6">支付对账</a><a href="#req">业务需求</a><a href="#dict">指标检索</a><a href="#bus">总线矩阵</a></div></nav><main><section id="d1"><header><h2>01　经营总览</h2><small>2017.01 — 2018.08 · 签收状态</small></header>
+    <div class="split"><aside><b>R$ 13,181,027.13</b><span>96,211 单 · 93,104 位买家</span><p>最高月份为 2017 年 11 月。将鼠标悬停到柱上可看金额。</p></aside>
+    <article><h3>月度签收商品额 · R$</h3><div class="trend"><div title="2017-01 · R$ 111,798.36"><i style="height:9.84693087590224%"></i><small>17/01</small></div><div title="2017-02 · R$ 234,223.40"><i style="height:20.629834188254648%"></i><small></small></div><div title="2017-03 · R$ 359,198.85"><i style="height:31.63737148428275%"></i><small></small></div><div title="2017-04 · R$ 340,669.68"><i style="height:30.005366719831454%"></i><small>17/04</small></div><div title="2017-05 · R$ 489,338.25"><i style="height:43.09973708634875%"></i><small></small></div><div title="2017-06 · R$ 421,923.37"><i style="height:37.16199646683301%"></i><small></small></div><div title="2017-07 · R$ 481,604.52"><i style="height:42.41856873358498%"></i><small>17/07</small></div><div title="2017-08 · R$ 554,699.70"><i style="height:48.85661652625056%"></i><small></small></div><div title="2017-09 · R$ 607,399.67"><i style="height:53.498303235716804%"></i><small></small></div><div title="2017-10 · R$ 648,247.65"><i style="height:57.09609514858777%"></i><small>17/10</small></div><div title="2017-11 · R$ 987,765.37"><i style="height:87.0%"></i><small></small></div><div title="2017-12 · R$ 726,033.19"><i style="height:63.94725857821883%"></i><small></small></div><div title="2018-01 · R$ 924,645.00"><i style="height:81.4405095007532%"></i><small>18/01</small></div><div title="2018-02 · R$ 826,437.13"><i style="height:72.79059632349735%"></i><small></small></div><div title="2018-03 · R$ 953,356.25"><i style="height:83.96932740211372%"></i><small></small></div><div title="2018-04 · R$ 973,534.09"><i style="height:85.74654305809486%"></i><small>18/04</small></div><div title="2018-05 · R$ 977,544.69"><i style="height:86.09978706785398%"></i><small></small></div><div title="2018-06 · R$ 856,077.86"><i style="height:75.40128058953918%"></i><small></small></div><div title="2018-07 · R$ 867,953.46"><i style="height:76.4472548981951%"></i><small>18/07</small></div><div title="2018-08 · R$ 838,576.64"><i style="height:73.85981519072693%"></i><small></small></div></div></article></div>
+    <details><summary>查看 Tableau 布局、交互与验收条件</summary><ul>
+<li>卡片 K01、K03、K04、K05、K45、K46。orders_view 限 D。商品额 = 购买人数 × 人均订单量 × 客单价；用原始精度分解变化。</li>
+<li>左侧月趋势在金额、单量间切换，悬停显示 K06–K08。右侧客户州地图选州，底部类目贡献和商家排行通过下单日期与客户州同步到 items_view。点类目跳 02，点商家跳 04，不反向改写平台订单指标。</li>
+<li>验收：默认 96,211 单、93,104 人、R$ 13,181,027.13。切到 2018 年 8 月为 6,351 单、R$ 838,576.64；2018 年 1 月的环比基期为 2017 年 12 月。</li>
+</ul></details></section><section id="d2"><header><h2>02　商品与类目</h2><small>2017.01 — 2018.08 · 签收状态</small></header>
+    <div class="split"><aside><b>109,880 件</b><span>1,535 件未分类</span><p>保留源类目名以便查验，未分类商品也计入平台总额。</p></aside>
+    <article><h3>销售额前六类目 · R$</h3><div class="row"><span title="beleza_saude">beleza_saude</span><div class="track"><i style="width:100.0000%"></i></div><strong>1,229,557.50</strong></div><div class="row"><span title="relogios_presentes">relogios_presentes</span><div class="track"><i style="width:94.6248%"></i></div><strong>1,163,465.91</strong></div><div class="row"><span title="cama_mesa_banho">cama_mesa_banho</span><div class="track"><i style="width:83.1971%"></i></div><strong>1,022,955.77</strong></div><div class="row"><span title="esporte_lazer">esporte_lazer</span><div class="track"><i style="width:77.4946%"></i></div><strong>952,840.40</strong></div><div class="row"><span title="informatica_acessorios">informatica_acessorios</span><div class="track"><i style="width:72.2256%"></i></div><strong>888,055.59</strong></div><div class="row"><span title="moveis_decoracao">moveis_decoracao</span><div class="track"><i style="width:57.4383%"></i></div><strong>706,237.17</strong></div></article></div>
+    <details><summary>查看 Tableau 布局、交互与验收条件</summary><ul>
+<li>卡片 K01、K09–K11。左侧类目矩形树图，右侧按 K13 展示价格带，底部 Top 20 商品和 K12 帕累托曲线。商品评分散点使用 product_order_view，横轴销售额、纵轴 K47、大小为有评分订单数。</li>
+<li>类目选择过滤商品列表，贡献分母仍为所有类目，日期与州作为上下文。累计曲线覆盖全体商品，Top 20 为独立工作表。点击商品进入订单明细。</li>
+<li>验收：默认 109,880 件，其中原始类目空白 1,535 件。葡语 beleza_saude 类目 R$ 1,229,557.50。包含未分类时各类目金额合计必须回到 01。</li>
+</ul></details></section><section id="d3"><header><h2>03　用户与复购</h2><small>2017.01 — 2018.08 · 签收状态</small></header>
+    <div class="split"><aside><b>3.00%</b><span>2,789 位买家在期内至少两单</span><p>超过九成买家在期内只有一单，复购率须与样本量一起看。</p></aside>
+    <article><h3>用户下单频次 · 人</h3><div class="row"><span title="1 单">1 单</span><div class="track"><i style="width:100.0000%"></i></div><strong>90,315 人</strong></div><div class="row"><span title="2 单">2 单</span><div class="track"><i style="width:2.8367%"></i></div><strong>2,562 人</strong></div><div class="row"><span title="3 单">3 单</span><div class="track"><i style="width:0.1993%"></i></div><strong>180 人</strong></div><div class="row"><span title="4 单及以上">4 单及以上</span><div class="track"><i style="width:0.0520%"></i></div><strong>47 人</strong></div></article></div>
+    <details><summary>查看 Tableau 布局、交互与验收条件</summary><ul>
+<li>上方 K04、K14–K17，左侧按月新老客商品额堆叠，右侧订单频次分布。底部切换 K18 首购月 × 月龄热力图与 K19–K21 月末 RFM 散点。频次按所选期每用户订单数再分档，避免先按月分档。</li>
+<li>选首购月只联动同群和画像。首购从完整可见历史确定，月龄用年月差。画像默认截止 2018-08-31，按 R 是否超过 90 天、F 是否至少 2 单及 M 是否达到 R$ 300 交叉分组。阈值为可调演示参数，不声称具有预测效果。</li>
+<li>验收：默认 2,789 人期内至少两单。切到单月后重新计算，不能累加各月复购人数。2018 年 8 月首购组在该月截止时的月龄 1 必须留空。</li>
+</ul></details></section><section id="d4"><header><h2>04　商家绩效</h2><small>2017.01 — 2018.08 · 签收状态</small></header>
+    <div class="split"><aside><b>2,945 家</b><span>1,272 笔订单涉及多商家</span><p>销售额按商品归属。商家服务评估只使用单商家订单。悬停可见完整 ID。</p></aside>
+    <article><h3>签收商品额前五商家 · R$</h3><div class="row"><span title="4869f7a5dfa277a7dca6462dcf3b52b2">4869f7a5dfa277a7dca6462dcf3b52b2</span><div class="track"><i style="width:100.0000%"></i></div><strong>226,987.93</strong></div><div class="row"><span title="53243585a1d6dc2643021fd1853d8905">53243585a1d6dc2643021fd1853d8905</span><div class="track"><i style="width:96.0141%"></i></div><strong>217,940.44</strong></div><div class="row"><span title="4a3ca9315b744ce9f8e9374361493884">4a3ca9315b744ce9f8e9374361493884</span><div class="track"><i style="width:86.7368%"></i></div><strong>196,882.12</strong></div><div class="row"><span title="fa1c13f2614d7b5c4749cbc52fecda94">fa1c13f2614d7b5c4749cbc52fecda94</span><div class="track"><i style="width:84.1089%"></i></div><strong>190,917.14</strong></div><div class="row"><span title="7c67e1448b00f6e969d365cea6b010ab">7c67e1448b00f6e969d365cea6b010ab</span><div class="track"><i style="width:82.1938%"></i></div><strong>186,570.05</strong></div></article></div>
+    <details><summary>查看 Tableau 布局、交互与验收条件</summary><ul>
+<li>卡片 K22–K26、K44。seller_order_view 用全部 D 计算销售及关联订单，用其中单商家子集计算时效和评分。左侧商家排名，右侧销售额 × 准时率散点，用合格商家的两项中位数作象限线，点大小为有效订单数。</li>
+<li>默认至少 30 笔有效时效订单的商家进入象限，参数可调；其余保留销售排行。选商家查看该商家销售明细及服务样本，单列缺评数。阈值不改变平台基数。</li>
+<li>验收：默认 2,945 家活跃商家；94,939 笔单商家订单与 1,272 笔多商家订单互斥。多商家订单的商品额仅按行归属，单商家资格在筛选前计算。</li>
+</ul></details></section><section id="d5"><header><h2>05　履约与评价</h2><small>2017.01 — 2018.08 · 签收状态</small></header>
+    <div class="split"><aside><b>93.21%</b><span>89,672 / 96,203 笔有效订单准时</span><p>迟到越久的分组平均评分越低。这一关联不能单独证明因果。</p></aside>
+    <article><h3>平均评分（满分 5 分） · 评分样本数</h3><div class="row"><span title="准时或提前">准时或提前</span><div class="track"><i style="width:85.8240%"></i></div><strong>4.29 · 89,182 份</strong></div><div class="row"><span title="迟 1–3 天">迟 1–3 天</span><div class="track"><i style="width:65.8140%"></i></div><strong>3.29 · 1,851 份</strong></div><div class="row"><span title="迟 4–7 天">迟 4–7 天</span><div class="track"><i style="width:42.0600%"></i></div><strong>2.10 · 1,748 份</strong></div><div class="row"><span title="迟 8 天及以上">迟 8 天及以上</span><div class="track"><i style="width:33.9340%"></i></div><strong>1.70 · 2,779 份</strong></div></article></div>
+    <details><summary>查看 Tableau 布局、交互与验收条件</summary><ul>
+<li>卡片 K26–K31。orders_view 限 D。左侧州地图用准时率着色，悬停显示有效数和逾期数；右侧按 K32 分档展示 K25 和 K33。底部延迟订单表显示订单号、揽收、承诺、签收、评分和质量标识。</li>
+<li>点击某州同步更新延迟分布与订单列表，选择延迟档进一步过滤列表。样本量和缺失时间单独提示。评分只描述关联，不推断迟到导致低分。</li>
+<li>验收：96,203 笔有效，89,672 笔准时，6,531 笔逾期，8 笔缺时间。准时组有评分 89,182 笔，迟 8 天及以上组有评分 2,779 笔。承诺日晚上签收仍算准时。</li>
+</ul></details></section><section id="d6"><header><h2>06　支付对账</h2><small>全历史 · 全状态</small></header>
+    <div class="split"><aside><b>1,352 单待核</b><span>全历史 99,441 单 · 全部订单状态</span><p>缺商品 775 单、缺支付 1 单、金额不同 576 单。退款信息尚不可用。</p></aside>
+    <article><h3>各支付方式记录金额 · R$</h3><div class="row"><span title="credit_card">credit_card</span><div class="track"><i style="width:100.0000%"></i></div><strong>12,542,084.19</strong></div><div class="row"><span title="boleto">boleto</span><div class="track"><i style="width:22.8779%"></i></div><strong>2,869,361.27</strong></div><div class="row"><span title="voucher">voucher</span><div class="track"><i style="width:3.0253%"></i></div><strong>379,436.87</strong></div><div class="row"><span title="debit_card">debit_card</span><div class="track"><i style="width:1.7381%"></i></div><strong>217,989.79</strong></div><div class="row"><span title="not_defined">not_defined</span><div class="track"><i style="width:0.0000%"></i></div><strong>0.00</strong></div></article></div>
+    <details><summary>查看 Tableau 布局、交互与验收条件</summary><ul>
+<li>顶栏固定标注全历史全状态，提供独立下单日期与状态筛选。卡片 K34–K38。左侧互斥核对结果，右侧 payments_view 展示 K39、K40。底部核对表按差额绝对值降序，支持正负差和缺记录筛选。</li>
+<li>点击一笔订单，将 order_id 分别传给商品行、支付记录两个明细工作表。支付方式只能过滤支付工作表。K41–K43 在独立模拟情景启用前显示“无真实退款流水”，不可用对账差额替代。</li>
+<li>验收：支付合计 R$ 16,008,872.12。98,089 一致、775 缺商品、1 缺支付、576 非零差额、0 双缺。点选支付方式不能改变待核单数。情景模拟不得改变上列基线。</li>
+</ul></details></section><section id="req"><h1>Olist 电商经营分析｜业务需求说明书</h1>
+<p>第二阶段 · v1.0　个人项目模拟需求　｜　读者为经营、商品、用户、商家、物流和财务团队。本文的阈值和业务定义均为项目约定，未经 Olist 业务方确认。</p>
+<h2>01　要支持的决策</h2>
+<table>
+<thead>
+<tr>
+<th>使用者</th>
+<th>每天或每月要回答的问题</th>
+<th>看到异常后的操作</th>
+<th>看板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经营负责人</td>
+<td>销售变化来自购买人数还是客单价？</td>
+<td>按月和客户州定位，转查商品贡献</td>
+<td>01</td>
+</tr>
+<tr>
+<td>商品运营</td>
+<td>哪些类目贡献销售，是否过分集中？</td>
+<td>查看类目下商品排名、价格带和累计贡献</td>
+<td>02</td>
+</tr>
+<tr>
+<td>用户运营</td>
+<td>观察期内谁再次购买，首购后何时回购？</td>
+<td>按首购月比较同月龄群体，导出分群人数</td>
+<td>03</td>
+</tr>
+<tr>
+<td>商家运营</td>
+<td>高销售商家的关联订单是否经常迟到？</td>
+<td>在样本量达标后查看单商家订单及评价</td>
+<td>04</td>
+</tr>
+<tr>
+<td>物流运营</td>
+<td>哪些州订单逾期多，延迟与评分有何关联？</td>
+<td>按延迟天数下钻，复查时间戳和样本数</td>
+<td>05</td>
+</tr>
+<tr>
+<td>财务核对</td>
+<td>支付记录能否与商品加运费逐单对上？</td>
+<td>按差额方向或缺记录类型下钻到原始行</td>
+<td>06</td>
+</tr>
+</tbody>
+</table>
+<h2>02　分析范围与约定</h2>
+<ul>
+<li>输入为 data/raw 里的 9 个原始 CSV，文件指纹见 reports/inventory.csv。金额单位为巴西雷亚尔 R$，在源字段两位小数的前提下按整数分核算，输出 DECIMAL 金额。全程保留原始 ID 和邮编前导零。</li>
+<li>经营页 01–05 默认看 2017-01-01 至 2018-08-31 下单的订单，左闭右开到 2018-09-01。原始月度分布在这 20 个月连续且样本较多，2018 年 9、10 月分别仅 16 和 4 单。该选择不保证数据已完整到齐。边界月份另保留供查验。06 默认全部历史、全部状态。</li>
+<li>默认成交集合 D 取订单最终状态 delivered。按原始下单时间归月，时间无时区标记，不自行换算。此处 GMV 定义为已签收状态的商品价合计，剔除运费；页面标题写“签收商品额”。订单金额、支付记录金额及净额分开展示。缺签收时间的 delivered 仍计成交，时效另判资格。</li>
+<li>这里展示按最新状态回看的下单批次。过去月份可能受晚签收影响，不代表当时已知的业绩。若回放，只有签收节点已经可见时才能确认当日已签收，不能从最终状态倒填历史。缺签收时间的记录只在最终快照纳入，另标记。</li>
+<li>支付表没有支付发生时间，统一归下单日，含 voucher，不视作实际到账。订单审批时间不能用作支付时间。取消不等于退款。没有真实退款流水、包裹明细、成本和完整状态变更日志，不计算真实退款率、利润或分包及时率。</li>
+<li>客户用 customer_unique_id 跨单识别，customer_id 只做订单到客户的连接。地区采用该订单的 customer_state（客户州），不推断具体收货地址。商家州用 seller_state。地理表同邮编多行，州地图使用国家 Brazil 与州码映射；如需坐标，先按州与邮编聚合并检查唯一性。</li>
+<li>商品没有可用名称，展示类目和商品 ID。类目翻译按原始类目左连，翻译缺失回退葡语，原始缺失归“未分类”。多行商品按 order_item_id 计件。禁止按产品去重抹掉同款多件。</li>
+<li>比率用汇总后的分子与分母计算，分母为零留空。无观察机会、缺数据和已观察到零次分别展示。按月展示的去重人数、商家数、订单数均不可相加求跨月值。</li>
+<li>设计目标为每个回放日结束后次日上午 09:00 前产出，按源时间语义演示。运行批次、数据截止日、刷新时刻须分列。当前只有静态 CSV，调度与时效尚待实测。</li>
+</ul>
+<h2>03　业务流程及数据流向</h2>
+<pre><code class="language-text">客户 ── 下单（订单号） ─┬─ 商品行 → 商品类目、商家 → 订单应核金额
+                        ├─ 支付行 → 订单支付合计 ───→ 逐单对账
+                        ├─ 审批 → 交承运商 → 签收 → 与承诺日期比较
+                        └─ 评价行 → 每单代表评分 → 与履约结果联合分析
+
+取消 / 不可用 / 其他未完成状态 → 保留供对账，不计入成交
+二期模拟售后 → 独立退款事件 → 独立模拟结果区，默认关闭
+</code></pre>
+<p>以上为关系与常见节点示意。审批、物流、评价允许节点缺失，评价可能早于签收，不强制顺序。负时长记录隔离出对应时效指标并统计。对账以订单主表为全集，支付行与商品行各自按订单聚合后再左连。评价按回答时间降序、创建时间降序、review_id 升序、评分升序取首条，若仍并列则评分相同。保留全部原始评价供追溯。</p>
+<h2>04　筛选与归属</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>联动范围</th>
+<th>边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下单日期、客户州</td>
+<td>01、02、04、05；06 独立筛选</td>
+<td>03 的首购历史不随视图过滤重写，跨页跳转提示当前范围</td>
+</tr>
+<tr>
+<td>类目、商品、商家</td>
+<td>02 和 04 商品指标</td>
+<td>不联动平台支付、订单评分和时效，避免把整单金额分给单品</td>
+</tr>
+<tr>
+<td>商家</td>
+<td>04 服务指标</td>
+<td>仅当整单恰有一个不同 seller_id 时归属；在筛选商品前判定。多商家订单的每行销售仍各归对应商家</td>
+</tr>
+<tr>
+<td>支付方式</td>
+<td>06 支付构成</td>
+<td>只筛支付明细，保持整单应核额和支付合计完整</td>
+</tr>
+<tr>
+<td>截止月份</td>
+<td>03 用户画像</td>
+<td>基于全历史至该月末的观察窗口，首购指数据内首次，不能断言历史首次</td>
+</tr>
+</tbody>
+</table>
+<h2>05　验收与异常处理</h2>
+<ol>
+<li>按 reports/phase2/reference.csv 的 scope 区分全量、默认窗口和单月。商品金额、订单数、用户数、商家数须分别与原文件复算一致；整数分差异容忍度为零。百分比仅显示时四舍五入。</li>
+<li>商品行汇总、商家销售合计、类目销售合计均等于同范围平台商品额。多商家订单在平台只算一次。275 笔多商品且多支付订单须逐笔核对两侧汇总，禁止直接连接明细。各订单评价最多取一条用于评分。</li>
+<li>全历史对账分为缺商品、缺支付、双缺、金额一致、金额不同五个互斥桶，合计 99,441 单。本批双缺为零。缺失不补零，有差额时按分保留符号，不拦截原始事实，也不能自动记作退款。</li>
+<li>主键冲突、金额解析失败、订单关联丢失或汇总不守恒时停止发布受影响主题，保留上次成功批次并记录异常。已知缺时间、类目空白和金额差异可带质量标识发布。迟到订单须重算原下单分区及受影响的用户分群、首购月和下游看板。</li>
+<li>同批重跑后逐单结果及总额相同。仅展示匿名 ID 和汇总信息，默认不导出评论正文或精确经纬度。各页提供筛选重置、范围说明、缺失提示、数据截止日期和明细核查入口。</li>
+</ol>
+<h2>06　交付边界</h2>
+<p>本阶段给出逻辑设计及静态原始数据基线。指标字典见 metrics.csv，维度关系见 bus_matrix.csv，Tableau 布局和交互验收见 dashboards.md。回放、物理模型、调度、模拟售后、Tableau 工作簿和刷新验证待后续阶段实施。原始数据来源为 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist / Kaggle</a>。</p><h2>交互和数据接口</h2>
+<ul>
+<li>桌面画布 1366 × 900，平铺容器。顶栏显示主题、下单范围、数据截止日和重置；第二行 4–6 张指标卡；中间左 60% 放趋势或主图，右 40% 放分布；底部显示明细与口径。订单号与商家 ID 默认缩写，悬停可看完整值。</li>
+<li>Tableau 通过 MySQL 报表库读取主题数据集，先按同一粒度准备，跨主题通过仪表板筛选动作传键。不在 Tableau 物理连接商品、支付、评价三张明细。上下级筛选作用域见需求说明书。下钻后清除选择恢复全范围。</li>
+<li>orders_view 每单一行，保留用户、客户州、下单日、状态、订单级商品额、运费、支付合计、时效、评分、单商家 ID；items_view 每商品行一行；product_order_view 每商品每单一行；seller_order_view 每商家每单一行，含归属商品额和服务资格。payments_view 每支付序号一行。用户主题另建用户月活跃及月末快照。所有集合带批次键，视图仅发布最新成功版本。</li>
+<li>计算比率时先 SUM 分子、分母或 COUNTD 业务键，再相除。窗口比对先补连续月历与可观察标志，保留基期后隐藏未展示月份。排名按销售额降序、ID 升序。金额与样本量同时显示，空值呈灰色并附原因，差异用文字和颜色双编码。</li>
+</ul></section><section id="dict"><h2>指标字典 · 47 项</h2><p>D 指最终状态为 delivered 的订单。items、payments、reviews 分别为 order_items、order_payments、order_reviews。sim 为规划中的独立模拟情景。</p><input id="q" placeholder="输入编号、看板或关键词，如 准时" aria-label="筛选指标">　<a href="../../docs/metrics.csv">下载 CSV</a><div class="scroll"><table><thead><tr><th>编号</th><th>看板</th><th>指标</th><th>数据来源</th><th>粒度与计算</th><th>边界及汇总</th><th>单位</th></tr></thead><tbody><tr><td>K01</td><td>01/02/04</td><td>签收商品额 GMV</td><td>items.price</td><td>按下单期汇总 D 的商品行金额</td><td>不含运费及退款；类目商家可加</td><td>R$</td></tr><tr><td>K02</td><td>01/06</td><td>签收运费</td><td>items.freight_value</td><td>对 D 的商品行运费求和</td><td>与全状态应核额分开</td><td>R$</td></tr><tr><td>K03</td><td>01/05</td><td>成交订单数</td><td>orders.order_id</td><td>D 内去重订单数</td><td>跨商品和商家重算</td><td>单</td></tr><tr><td>K04</td><td>01/03</td><td>购买人数</td><td>customers.customer_unique_id</td><td>D 内去重用户数</td><td>跨日期重新去重</td><td>人</td></tr><tr><td>K05</td><td>01</td><td>客单价</td><td>K01/K03</td><td>签收商品额除以成交订单数</td><td>按总额与总单重算</td><td>R$/单</td></tr><tr><td>K06</td><td>01</td><td>人均订单量</td><td>K03/K04</td><td>成交订单数除以购买人数</td><td>与客单价及人数相乘还原 GMV</td><td>单/人</td></tr><tr><td>K07</td><td>01</td><td>GMV 环比</td><td>K01</td><td>本自然月除以上一自然月再减一</td><td>上期缺失或零则空；跨年按年月运算</td><td>%</td></tr><tr><td>K08</td><td>01</td><td>GMV 同比</td><td>K01</td><td>本自然月除以上年同月再减一</td><td>默认窗口外基期不参与；只比完整选择月</td><td>%</td></tr><tr><td>K09</td><td>02</td><td>销售件数</td><td>items.order_item_id</td><td>D 明细计行</td><td>同商品不同序号分别计件</td><td>件</td></tr><tr><td>K10</td><td>02</td><td>件均价</td><td>K01/K09</td><td>商品额除以销售件数</td><td>分母为零留空</td><td>R$/件</td></tr><tr><td>K11</td><td>02</td><td>类目贡献率</td><td>items + products</td><td>类目商品额除以当前日期和州下全类目商品额</td><td>含未分类；点击类目不缩分母</td><td>%</td></tr><tr><td>K12</td><td>02</td><td>累计商品贡献率</td><td>items.product_id</td><td>选定类目内按销售额降序再按 ID 升序累计除以该范围总额</td><td>Top N 展示前算全体累计；前序累计小于80%为A且80%至不足95%为B其余C</td><td>%</td></tr><tr><td>K13</td><td>02</td><td>商品价格带</td><td>items.price</td><td>按单件价分为不足50、50至不足100、100至不足200、至少200</td><td>按件数展示；按成交行而非商品固定价</td><td>件</td></tr><tr><td>K14</td><td>03</td><td>期内复购人数</td><td>orders + customers</td><td>D 选定期内成交订单数至少2的去重用户</td><td>同日不同订单也算；跨月重算</td><td>人</td></tr><tr><td>K15</td><td>03</td><td>期内复购率</td><td>K14/K04</td><td>期内复购人数除以同期购买人数</td><td>不等于老客占比</td><td>%</td></tr><tr><td>K16</td><td>03</td><td>首购人数</td><td>orders + customers</td><td>全历史 D 最早下单月等于当前月的用户数</td><td>不随日期筛选重算首购；同日以时间及订单号排序</td><td>人</td></tr><tr><td>K17</td><td>03</td><td>老客销售占比</td><td>orders + items + customers</td><td>首购月早于统计月的用户当月商品额除以当月商品额</td><td>首购月内所有订单计新客；跨月按金额重算</td><td>%</td></tr><tr><td>K18</td><td>03</td><td>同群月回购率</td><td>orders + customers</td><td>首购后第N自然月有成交的同群人数除以首购月人数</td><td>月龄0为100%；超过观察月空白；可观察无回购为0</td><td>%</td></tr><tr><td>K19</td><td>03</td><td>R 距最近购买天数</td><td>orders.order_purchase_timestamp</td><td>截止月末日期减最后一次 D 下单日期</td><td>只用截至当月的下单批次；按最终状态回看</td><td>天</td></tr><tr><td>K20</td><td>03</td><td>F 历史订单数</td><td>orders.order_id</td><td>用户截至月末累计 D 订单数</td><td>快照月份不可加</td><td>单</td></tr><tr><td>K21</td><td>03</td><td>M 历史消费额</td><td>items.price</td><td>用户截至月末累计 D 商品额</td><td>不外推未来价值；快照月份不可加</td><td>R$</td></tr><tr><td>K22</td><td>04</td><td>活跃商家数</td><td>items.seller_id</td><td>D 商品行去重商家数</td><td>跨类目和月份重新去重</td><td>家</td></tr><tr><td>K23</td><td>04</td><td>商家关联订单数</td><td>items.order_id</td><td>各商家 D 明细订单去重</td><td>多商家订单各记一次；不可加为平台单量</td><td>单</td></tr><tr><td>K24</td><td>04</td><td>单商家服务样本数</td><td>items.seller_id</td><td>完整订单仅一个商家的 D 订单数</td><td>先判断商家数后应用视图筛选</td><td>单</td></tr><tr><td>K25</td><td>04/05</td><td>平均代表评分</td><td>reviews.review_score</td><td>每单取代表评分后求平均</td><td>缺评不补零；04限单商家；05延迟比较限有效签收</td><td>分</td></tr><tr><td>K26</td><td>04/05</td><td>准时率</td><td>K27 + K28</td><td>准时数除以时效有效单数</td><td>04限单商家；跨组重算</td><td>%</td></tr><tr><td>K27</td><td>04/05</td><td>时效有效单数</td><td>orders</td><td>在 D 中下单签收及承诺时间有效且签收不早于下单</td><td>不要求揽收时间</td><td>单</td></tr><tr><td>K28</td><td>04/05</td><td>准时单数</td><td>orders</td><td>有效单中签收自然日不晚于承诺自然日</td><td>承诺日当天全天算准时</td><td>单</td></tr><tr><td>K29</td><td>05</td><td>逾期单数</td><td>K27 - K28</td><td>时效有效单减准时单</td><td>缺时效单独展示</td><td>单</td></tr><tr><td>K30</td><td>05</td><td>平均下单至签收时长</td><td>orders</td><td>有效单的签收减下单秒数之和除以有效单数再除以86400</td><td>保留小数天；不按整数天截断</td><td>天</td></tr><tr><td>K31</td><td>05</td><td>平均交运前时长</td><td>orders</td><td>交承运商时间减下单时间的平均秒数除以3600</td><td>D 内两端有效且非负；交运晚于已知签收则剔除</td><td>小时</td></tr><tr><td>K32</td><td>05</td><td>延迟天数</td><td>orders</td><td>有效单签收日期减承诺日期</td><td>按不大于0、1至3、4至7、大于7分组</td><td>天</td></tr><tr><td>K33</td><td>05</td><td>评分样本数</td><td>reviews</td><td>有效时效订单中有代表评分的订单数</td><td>按延迟组单独计数</td><td>单</td></tr><tr><td>K34</td><td>06</td><td>应核金额</td><td>items.price + freight_value</td><td>所有状态按订单汇总商品加运费</td><td>缺明细为空；用于核对不等于收入</td><td>R$</td></tr><tr><td>K35</td><td>06</td><td>支付记录金额</td><td>payments.payment_value</td><td>所有状态按订单汇总全部支付记录</td><td>缺记录为空；含代金券；按下单日期</td><td>R$</td></tr><tr><td>K36</td><td>06</td><td>逐单差额</td><td>K35 - K34</td><td>两侧齐全才在订单层相减</td><td>整数分判定；正负不可抵销后判一致</td><td>R$</td></tr><tr><td>K37</td><td>06</td><td>对账一致单数</td><td>orders + K36</td><td>两侧齐全且差额为零的订单计数</td><td>全状态</td><td>单</td></tr><tr><td>K38</td><td>06</td><td>待核单数</td><td>orders + K37</td><td>订单总数减一致单数</td><td>双缺与单边缺失及非零差额互斥</td><td>单</td></tr><tr><td>K39</td><td>06</td><td>支付方式占比</td><td>payments.payment_type</td><td>各类支付金额除以全方式支付金额</td><td>只按日期和状态限制分母</td><td>%</td></tr><tr><td>K40</td><td>06</td><td>分期结构</td><td>payments.payment_installments</td><td>信用卡支付记录按分期次数计行</td><td>零或空归未知；非订单数</td><td>笔</td></tr><tr><td>K41</td><td>06</td><td>模拟退款额</td><td>sim.refund_amount</td><td>仅模拟成功事件按退款日求和</td><td>单独情景；无数据时不可显示为0</td><td>R$</td></tr><tr><td>K42</td><td>06</td><td>模拟退款率</td><td>sim.order_id</td><td>选定下单批次截至观察日有成功退款的 D 单数除以同批 D 单数</td><td>按订单去重；未启用留空</td><td>%</td></tr><tr><td>K43</td><td>06</td><td>模拟支付净额</td><td>sim + payments</td><td>所选 D 下单批次支付合计减同批截至观察日成功退款</td><td>限有支付记录订单；若无模拟场景留空</td><td>R$</td></tr><tr><td>K44</td><td>04</td><td>前十商家销售占比</td><td>items</td><td>按签收商品额降序及商家ID升序取前十求和除以全体商品额</td><td>先按日期和州筛选；不受商家点选影响</td><td>%</td></tr><tr><td>K45</td><td>01</td><td>有正额支付记录的用户数</td><td>payments + customers</td><td>在 D 中订单支付合计大于0的用户去重</td><td>含代金券；缺支付不计</td><td>人</td></tr><tr><td>K46</td><td>01</td><td>成交订单支付记录金额</td><td>payments.payment_value</td><td>只对 D 的支付记录金额求和</td><td>与06全状态口径分开；缺支付另标</td><td>R$</td></tr><tr><td>K47</td><td>02</td><td>商品关联订单评分</td><td>reviews + items</td><td>在 D 按商品ID与订单ID去重后取代表评分平均值</td><td>单笔多商品共用一条订单评分；不能视为商品独立评价</td><td>分</td></tr></tbody></table></div></section><section id="bus"><h2>总线矩阵 · 10 项业务过程</h2><p>“是”表示可直接关联，“单商家”表示仅支持单商家订单，“—”表示不直接关联。可左右滚动。</p><div class="scroll"><table><thead><tr><th>业务过程</th><th>一行代表</th><th>唯一性规则</th><th>日期角色</th><th>订单</th><th>用户</th><th>客户州</th><th>商品</th><th>类目</th><th>商家</th><th>商家州</th><th>支付方式</th><th>订单状态</th><th>事实或用途</th></tr></thead><tbody><tr><td>下单</td><td>一张订单</td><td>order_id</td><td>下单</td><td>是</td><td>是</td><td>是</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>是</td><td>订单计数和审批节点</td></tr><tr><td>商品销售</td><td>一件商品</td><td>order_id + order_item_id</td><td>下单及发货截止</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>—</td><td>是</td><td>price 和 freight_value</td></tr><tr><td>支付记录</td><td>一次支付序号</td><td>order_id + payment_sequential</td><td>下单代理</td><td>是</td><td>是</td><td>是</td><td>—</td><td>—</td><td>—</td><td>—</td><td>是</td><td>是</td><td>payment_value</td></tr><tr><td>履约累积快照</td><td>一张订单的节点</td><td>order_id</td><td>下单审批揽收签收及承诺</td><td>是</td><td>是</td><td>是</td><td>—</td><td>—</td><td>单商家</td><td>单商家</td><td>—</td><td>是</td><td>各节点时间和延迟天数</td></tr><tr><td>评价原始记录</td><td>源文件一条评价</td><td>文件版本 + CSV逻辑行号</td><td>评价创建及回答</td><td>是</td><td>是</td><td>是</td><td>—</td><td>—</td><td>单商家</td><td>单商家</td><td>—</td><td>是</td><td>review_id非唯一 保留原始评分</td></tr><tr><td>订单服务分析</td><td>一张订单</td><td>order_id</td><td>下单及签收</td><td>是</td><td>是</td><td>是</td><td>—</td><td>—</td><td>单商家</td><td>单商家</td><td>—</td><td>是</td><td>代表评分和时效资格</td></tr><tr><td>订单对账</td><td>一张订单</td><td>order_id</td><td>下单</td><td>是</td><td>是</td><td>是</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>是</td><td>应核额和支付额及差额</td></tr><tr><td>用户月末画像</td><td>一位用户一个截止月</td><td>customer_unique_id + 截止月</td><td>首购月和截止月</td><td>—</td><td>是</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>全历史RFM</td></tr><tr><td>用户复购</td><td>一位用户一个活跃月</td><td>customer_unique_id + 活跃月</td><td>首购月和活跃月</td><td>—</td><td>是</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>计算月龄和同群回购</td></tr><tr><td>模拟售后（预留）</td><td>一次成功退款事件</td><td>scenario_id + refund_id</td><td>退款及下单</td><td>是</td><td>是</td><td>是</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>是</td><td>单独的模拟金额</td></tr></tbody></table></div></section><section><a href="reference.csv">分月验收数据</a>　<a href="audit.json">全量对账</a>　<a href="../../docs/dashboards.md">看板设计文档</a>　<a href="../index.html">第一阶段报告</a>　<a href="#">返回顶部</a></section></main>
+<script>document.getElementById('q').addEventListener('input',e=>{for(const r of document.querySelectorAll('#dict tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())})</script></body></html>

@@ -1,0 +1,16 @@
+﻿检查,数量
+order_items 重复键 order_id order_item_id,0
+order_payments 重复键 order_id payment_sequential,0
+customers 重复键 customer_id,0
+products 重复键 product_id,0
+sellers 重复键 seller_id,0
+order_items → orders 未匹配行,0
+order_payments → orders 未匹配行,0
+order_reviews → orders 未匹配行,0
+orders → customers 未匹配行,0
+order_items → sellers 未匹配行,0
+order_items → products 未匹配行,0
+缺商品明细的订单,775
+缺支付记录的订单,1
+两侧齐全但金额不同,576
+有多条评价的订单,547

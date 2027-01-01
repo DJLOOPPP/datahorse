@@ -1,0 +1,63 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(CAST(seller_id AS CHAR),'__NULL__') AS seller_id,IFNULL(CAST(seller_zip_code_prefix AS CHAR),'__NULL__') AS seller_zip_code_prefix,IFNULL(HEX(seller_city),'__NULL__') AS seller_city,IFNULL(CAST(seller_state AS CHAR),'__NULL__') AS seller_state FROM sellers"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/raw_20261227_013754/sellers",
+            "fileType": "text",
+            "fileName": "sellers",
+            "column": [
+              {
+                "name": "seller_id",
+                "type": "string"
+              },
+              {
+                "name": "seller_zip_code_prefix",
+                "type": "string"
+              },
+              {
+                "name": "seller_city",
+                "type": "string"
+              },
+              {
+                "name": "seller_state",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

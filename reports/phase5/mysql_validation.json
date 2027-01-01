@@ -1,0 +1,60 @@
+{
+  "tables": {
+    "ads_overview_month": 20,
+    "ads_category_month": 1241,
+    "ads_user_month": 94930,
+    "ads_seller_month": 15938,
+    "ads_fulfillment_month": 533,
+    "ads_payment_month": 80,
+    "ads_reconciliation_order": 99441,
+    "ads_reconciliation_summary": 188
+  },
+  "reconciliation_match_status": {
+    "DIFFERENCE": 576,
+    "ITEM_MISSING": 775,
+    "MATCH": 98089,
+    "PAYMENT_MISSING": 1
+  },
+  "overview_sums": {
+    "order_count": 96211,
+    "buyer_count_sum": 94930,
+    "goods_amount": 13181027.13,
+    "paid_amount": 15375875.44,
+    "repeat_buyer_count_sum": 1220
+  },
+  "user_flags": {
+    "is_repeat_buyer_sum": 1220,
+    "is_returning_buyer_sum": 1826,
+    "period_repeat_buyers_full_window": 2789
+  },
+  "fulfillment": {
+    "eligible_order_count": 96203,
+    "ontime_order_count": 89672,
+    "score_count": 95560,
+    "score_sum": 397176
+  },
+  "checks": {
+    "overview_orders": 96211,
+    "overview_goods_cents": 1318102713,
+    "overview_buyers": 93104,
+    "category_goods_cents": 1318102713,
+    "user_rows": 94930,
+    "seller_rows": 15938,
+    "fulfillment_eligible": 96203,
+    "fulfillment_ontime": 89672,
+    "payment_cents": 1537587544,
+    "recon_orders": 99441,
+    "recon_match": 98089,
+    "recon_mismatch": 576,
+    "category_rows": 1241,
+    "fulfillment_rows": 533,
+    "payment_rows": 80,
+    "recon_summary_rows": 188,
+    "repeat_buyer_months": 1220,
+    "returning_buyer_months": 1826,
+    "period_repeat_buyers_full_window": 2789,
+    "fulfillment_score_count": 95560,
+    "fulfillment_handoff_count": 96025
+  },
+  "note": "buyer_count_sum is the sum of monthly buyer counts; distinct buyers in the full window = overview_buyers in checks.json (93104)."
+}

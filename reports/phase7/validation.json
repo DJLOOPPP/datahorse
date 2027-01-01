@@ -1,0 +1,121 @@
+{
+  "stage": "phase7",
+  "source_rows": {
+    "olist_ads_overview_month.csv": 20,
+    "olist_ads_category_month.csv": 1241,
+    "olist_ads_user_month.csv": 94930,
+    "olist_ads_seller_month.csv": 15938,
+    "olist_ads_fulfillment_month.csv": 533,
+    "olist_ads_payment_month.csv": 80,
+    "olist_ads_reconciliation_order.csv": 99441,
+    "olist_ads_reconciliation_summary.csv": 188
+  },
+  "source_files": {
+    "olist_ads_overview_month.csv": {
+      "rows": 20,
+      "columns": 10,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    },
+    "olist_ads_category_month.csv": {
+      "rows": 1241,
+      "columns": 8,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    },
+    "olist_ads_user_month.csv": {
+      "rows": 94930,
+      "columns": 10,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    },
+    "olist_ads_seller_month.csv": {
+      "rows": 15938,
+      "columns": 14,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    },
+    "olist_ads_fulfillment_month.csv": {
+      "rows": 533,
+      "columns": 16,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    },
+    "olist_ads_payment_month.csv": {
+      "rows": 80,
+      "columns": 7,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    },
+    "olist_ads_reconciliation_order.csv": {
+      "rows": 99441,
+      "columns": 15,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    },
+    "olist_ads_reconciliation_summary.csv": {
+      "rows": 188,
+      "columns": 8,
+      "equals_phase5": true,
+      "equals_hive_mysql": true
+    }
+  },
+  "tableau_theme_workbooks": [
+    {
+      "theme": "overview",
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_overview.twb",
+      "csv": "olist_ads_overview_month.csv",
+      "rows": 20
+    },
+    {
+      "theme": "category",
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_category.twb",
+      "csv": "olist_ads_category_month.csv",
+      "rows": 1241
+    },
+    {
+      "theme": "user",
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_user.twb",
+      "csv": "olist_ads_user_month.csv",
+      "rows": 94930
+    },
+    {
+      "theme": "seller",
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_seller.twb",
+      "csv": "olist_ads_seller_month.csv",
+      "rows": 15938
+    },
+    {
+      "theme": "fulfillment",
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_fulfillment.twb",
+      "csv": "olist_ads_fulfillment_month.csv",
+      "rows": 533
+    },
+    {
+      "theme": "payment",
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_payment.twb",
+      "csv": "olist_ads_payment_month.csv",
+      "rows": 80
+    }
+  ],
+  "root_workbook": {
+    "workbook": "reports/phase6/Olist-Commerce-DW.twb",
+    "datasources": [
+      "olist_ads_overview_month.csv",
+      "olist_ads_category_month.csv",
+      "olist_ads_user_month.csv",
+      "olist_ads_seller_month.csv",
+      "olist_ads_fulfillment_month.csv",
+      "olist_ads_payment_month.csv"
+    ]
+  },
+  "tableau_open_verified": true,
+  "phase6_validation": "reports/phase6/validation.json",
+  "repro_commands": [
+    "D:\\anaconda\\python.exe scripts\\build_tableau_data.py",
+    "D:\\anaconda\\python.exe scripts\\build_tableau_theme_workbooks.py",
+    "D:\\anaconda\\python.exe scripts\\phase6_make_twb.py",
+    "D:\\anaconda\\python.exe scripts\\phase6_check.py",
+    "D:\\anaconda\\python.exe scripts\\phase7_validate.py"
+  ]
+}

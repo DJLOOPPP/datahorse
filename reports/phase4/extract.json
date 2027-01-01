@@ -1,0 +1,15 @@
+{
+  "batch": "raw_20261227_013754",
+  "folder": "/user/hadoop/olist4/raw_20261227_013754",
+  "tables": {
+    "customers": 99441,
+    "orders": 99441,
+    "order_items": 112650,
+    "order_payments": 103886,
+    "order_reviews": 99224,
+    "sellers": 3095,
+    "products": 32951,
+    "product_category_name_translation": 71,
+    "geolocation": 1000163
+  }
+}

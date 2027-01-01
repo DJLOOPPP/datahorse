@@ -1,0 +1,71 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(CAST(source_row AS CHAR),'__NULL__') AS source_row,IFNULL(CAST(geolocation_zip_code_prefix AS CHAR),'__NULL__') AS geolocation_zip_code_prefix,IFNULL(CAST(geolocation_lat AS CHAR),'__NULL__') AS geolocation_lat,IFNULL(CAST(geolocation_lng AS CHAR),'__NULL__') AS geolocation_lng,IFNULL(HEX(geolocation_city),'__NULL__') AS geolocation_city,IFNULL(CAST(geolocation_state AS CHAR),'__NULL__') AS geolocation_state FROM geolocation"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/raw_20261227_013754/geolocation",
+            "fileType": "text",
+            "fileName": "geolocation",
+            "column": [
+              {
+                "name": "source_row",
+                "type": "string"
+              },
+              {
+                "name": "geolocation_zip_code_prefix",
+                "type": "string"
+              },
+              {
+                "name": "geolocation_lat",
+                "type": "string"
+              },
+              {
+                "name": "geolocation_lng",
+                "type": "string"
+              },
+              {
+                "name": "geolocation_city",
+                "type": "string"
+              },
+              {
+                "name": "geolocation_state",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

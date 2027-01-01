@@ -1,0 +1,23 @@
+{
+  "dws": {
+    "dws_order_wide": 99441,
+    "dws_trade_month": 20,
+    "dws_category_month": 1241,
+    "dws_user_month": 94930,
+    "dws_seller_month": 15938,
+    "dws_fulfillment_month": 533,
+    "dws_payment_month": 80,
+    "dws_recon_order": 99441,
+    "dws_recon_month": 188
+  },
+  "ads": {
+    "ads_overview_month": 20,
+    "ads_category_month": 1241,
+    "ads_user_month": 94930,
+    "ads_seller_month": 15938,
+    "ads_fulfillment_month": 533,
+    "ads_payment_month": 80,
+    "ads_reconciliation_order": 99441,
+    "ads_reconciliation_summary": 188
+  }
+}

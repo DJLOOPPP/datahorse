@@ -1,0 +1,184 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Olist ｜ 源数据核验</title>
+<style>body{background:#eff4f6;color:#16314a;font:15px/1.7 "Microsoft YaHei",sans-serif;margin:4% auto;padding:0 4%;max-width:1040px}section,article{background:white;padding:22px;border-radius:12px;margin:14px 0;overflow:auto}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}b{display:block;font-size:32px;color:#08776e}i{display:inline-block;background:#188d86;height:11px;margin-right:8px;border-radius:2px}span{display:inline-block;width:78px}table{width:100%;white-space:nowrap}td,th{text-align:left;padding:6px;border-bottom:1px solid #eaf0f4}a{color:#08776e}h2{margin-top:0}div{font-variant-numeric:tabular-nums}</style>
+OLIST　 /　01　源数据核验　·　<a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Kaggle 原始数据</a>
+<h1>订单覆盖与金额核对</h1>2016-09 — 2018-10　按下单时间统计，含取消及未完成订单。仅显示有记录的月份，首尾月份可能不完整。
+<main><article>订单总数<b>99,441</b></article><article>两侧金额相等<b>98,089</b></article><article>待复核订单<b>1,352</b></article><article>多明细且多支付<b>275</b></article></main>
+<section><h2>逐单核对</h2>差额（分）＝ 支付合计 − 商品价合计 − 运费合计。两侧分别按订单汇总，缺记录保留为空。待复核包括缺记录或差额非零的订单，不能据此认定发生退款。<p>多明细且多支付的订单直接关联会放大金额。此类订单与待复核订单可能重叠。</p>
+<a href="exceptions.csv">待复核订单</a>　<a href="multi.csv">多明细多支付样本</a><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>检查</th>
+      <th>数量</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>order_items 重复键 order_id order_item_id</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>order_payments 重复键 order_id payment_sequential</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>customers 重复键 customer_id</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>products 重复键 product_id</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sellers 重复键 seller_id</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>order_items → orders 未匹配行</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>order_payments → orders 未匹配行</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>order_reviews → orders 未匹配行</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>orders → customers 未匹配行</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>order_items → sellers 未匹配行</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>order_items → products 未匹配行</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>缺商品明细的订单</td>
+      <td>775</td>
+    </tr>
+    <tr>
+      <td>缺支付记录的订单</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>两侧齐全但金额不同</td>
+      <td>576</td>
+    </tr>
+    <tr>
+      <td>有多条评价的订单</td>
+      <td>547</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>月度下单量</h2><div><span>2016-09</span><i style="width:0.039766702014846236%"></i>4</div><div><span>2016-10</span><i style="width:3.2211028632025447%"></i>324</div><div><span>2016-12</span><i style="width:0.009941675503711559%"></i>1</div><div><span>2017-01</span><i style="width:7.953340402969247%"></i>800</div><div><span>2017-02</span><i style="width:17.696182396606574%"></i>1,780</div><div><span>2017-03</span><i style="width:26.663573700954398%"></i>2,682</div><div><span>2017-04</span><i style="width:23.899787910922587%"></i>2,404</div><div><span>2017-05</span><i style="width:36.78419936373277%"></i>3,700</div><div><span>2017-06</span><i style="width:32.26073700954401%"></i>3,245</div><div><span>2017-07</span><i style="width:40.025185577942736%"></i>4,026</div><div><span>2017-08</span><i style="width:43.057396606574756%"></i>4,331</div><div><span>2017-09</span><i style="width:42.60007953340403%"></i>4,285</div><div><span>2017-10</span><i style="width:46.03989925768823%"></i>4,631</div><div><span>2017-11</span><i style="width:75.0%"></i>7,544</div><div><span>2017-12</span><i style="width:56.399125132555675%"></i>5,673</div><div><span>2018-01</span><i style="width:72.26603923647933%"></i>7,269</div><div><span>2018-02</span><i style="width:66.88759278897136%"></i>6,728</div><div><span>2018-03</span><i style="width:71.68942205726405%"></i>7,211</div><div><span>2018-04</span><i style="width:68.98528632025452%"></i>6,939</div><div><span>2018-05</span><i style="width:68.32913573700955%"></i>6,873</div><div><span>2018-06</span><i style="width:61.31031283138918%"></i>6,167</div><div><span>2018-07</span><i style="width:62.55302226935313%"></i>6,292</div><div><span>2018-08</span><i style="width:64.74019088016966%"></i>6,512</div><div><span>2018-09</span><i style="width:0.15906680805938495%"></i>16</div><div><span>2018-10</span><i style="width:0.039766702014846236%"></i>4</div></section><section><h2>订单状态分布</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>状态</th>
+      <th>订单数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>delivered</td>
+      <td>96478</td>
+    </tr>
+    <tr>
+      <td>shipped</td>
+      <td>1107</td>
+    </tr>
+    <tr>
+      <td>canceled</td>
+      <td>625</td>
+    </tr>
+    <tr>
+      <td>unavailable</td>
+      <td>609</td>
+    </tr>
+    <tr>
+      <td>invoiced</td>
+      <td>314</td>
+    </tr>
+    <tr>
+      <td>processing</td>
+      <td>301</td>
+    </tr>
+    <tr>
+      <td>created</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>approved</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>原始文件清单</h2>压缩包 CRC 及各文件解压前后 SHA-256 比对通过。完全重复行按所有字段判断，原始记录均已保留。<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>文件</th>
+      <th>行数</th>
+      <th>字段数</th>
+      <th>完全重复行</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>olist_customers_dataset.csv</td>
+      <td>99441</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>olist_geolocation_dataset.csv</td>
+      <td>1000163</td>
+      <td>5</td>
+      <td>261831</td>
+    </tr>
+    <tr>
+      <td>olist_order_items_dataset.csv</td>
+      <td>112650</td>
+      <td>7</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>olist_order_payments_dataset.csv</td>
+      <td>103886</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>olist_order_reviews_dataset.csv</td>
+      <td>99224</td>
+      <td>7</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>olist_orders_dataset.csv</td>
+      <td>99441</td>
+      <td>8</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>olist_products_dataset.csv</td>
+      <td>32951</td>
+      <td>9</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>olist_sellers_dataset.csv</td>
+      <td>3095</td>
+      <td>4</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>product_category_name_translation.csv</td>
+      <td>71</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><a href="fields.csv">字段探查</a>　<a href="inventory.csv">文件校验值</a><p style="overflow-wrap:anywhere">ZIP SHA-256　967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784</p></section></html>

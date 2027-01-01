@@ -1,0 +1,79 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(CAST(order_id AS CHAR),'__NULL__') AS order_id,IFNULL(CAST(customer_id AS CHAR),'__NULL__') AS customer_id,IFNULL(HEX(order_status),'__NULL__') AS order_status,IFNULL(CAST(order_purchase_timestamp AS CHAR),'__NULL__') AS order_purchase_timestamp,IFNULL(CAST(order_approved_at AS CHAR),'__NULL__') AS order_approved_at,IFNULL(CAST(order_delivered_carrier_date AS CHAR),'__NULL__') AS order_delivered_carrier_date,IFNULL(CAST(order_delivered_customer_date AS CHAR),'__NULL__') AS order_delivered_customer_date,IFNULL(CAST(order_estimated_delivery_date AS CHAR),'__NULL__') AS order_estimated_delivery_date FROM orders ORDER BY order_id LIMIT 100"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/test_20261227_013522/orders",
+            "fileType": "text",
+            "fileName": "orders",
+            "column": [
+              {
+                "name": "order_id",
+                "type": "string"
+              },
+              {
+                "name": "customer_id",
+                "type": "string"
+              },
+              {
+                "name": "order_status",
+                "type": "string"
+              },
+              {
+                "name": "order_purchase_timestamp",
+                "type": "string"
+              },
+              {
+                "name": "order_approved_at",
+                "type": "string"
+              },
+              {
+                "name": "order_delivered_carrier_date",
+                "type": "string"
+              },
+              {
+                "name": "order_delivered_customer_date",
+                "type": "string"
+              },
+              {
+                "name": "order_estimated_delivery_date",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+# Tableau and local runtime files
+reports/phase6/archive/
+reports/phase6/*.twbr
+reports/phase6/workbooks/*.twb
+reports/phase6/workbooks/*.tab
+reports/phase6/Olist-Commerce-DW.twb
+reports/phase6/Olist-Commerce-DW/.twb
+# raw and generated large data
+ data/raw/
+data/warehouse/
+*.log
+*.tmp
+__pycache__/
+*.pyc
+.env
+reports/phase6/workbooks/*.twbr
+
+.runtime/
+data/olist.zip
+data/raw/

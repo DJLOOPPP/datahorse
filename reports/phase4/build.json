@@ -1,0 +1,6 @@
+{
+  "log": "load_20261227_020058.log",
+  "target": "hdfs://hadoop01:8020/user/hadoop/olist4/load_20261227_020058",
+  "raw": "raw_20261227_013754",
+  "engine": "yarn"
+}

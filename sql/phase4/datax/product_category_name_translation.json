@@ -1,0 +1,55 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(HEX(product_category_name),'__NULL__') AS product_category_name,IFNULL(HEX(product_category_name_english),'__NULL__') AS product_category_name_english FROM product_category_name_translation"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/raw_20261227_013754/product_category_name_translation",
+            "fileType": "text",
+            "fileName": "product_category_name_translation",
+            "column": [
+              {
+                "name": "product_category_name",
+                "type": "string"
+              },
+              {
+                "name": "product_category_name_english",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

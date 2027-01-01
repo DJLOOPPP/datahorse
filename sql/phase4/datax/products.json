@@ -1,0 +1,83 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(CAST(product_id AS CHAR),'__NULL__') AS product_id,IFNULL(HEX(product_category_name),'__NULL__') AS product_category_name,IFNULL(CAST(product_name_lenght AS CHAR),'__NULL__') AS product_name_lenght,IFNULL(CAST(product_description_lenght AS CHAR),'__NULL__') AS product_description_lenght,IFNULL(CAST(product_photos_qty AS CHAR),'__NULL__') AS product_photos_qty,IFNULL(CAST(product_weight_g AS CHAR),'__NULL__') AS product_weight_g,IFNULL(CAST(product_length_cm AS CHAR),'__NULL__') AS product_length_cm,IFNULL(CAST(product_height_cm AS CHAR),'__NULL__') AS product_height_cm,IFNULL(CAST(product_width_cm AS CHAR),'__NULL__') AS product_width_cm FROM products"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/raw_20261227_013754/products",
+            "fileType": "text",
+            "fileName": "products",
+            "column": [
+              {
+                "name": "product_id",
+                "type": "string"
+              },
+              {
+                "name": "product_category_name",
+                "type": "string"
+              },
+              {
+                "name": "product_name_lenght",
+                "type": "string"
+              },
+              {
+                "name": "product_description_lenght",
+                "type": "string"
+              },
+              {
+                "name": "product_photos_qty",
+                "type": "string"
+              },
+              {
+                "name": "product_weight_g",
+                "type": "string"
+              },
+              {
+                "name": "product_length_cm",
+                "type": "string"
+              },
+              {
+                "name": "product_height_cm",
+                "type": "string"
+              },
+              {
+                "name": "product_width_cm",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(CAST(order_id AS CHAR),'__NULL__') AS order_id,IFNULL(CAST(order_item_id AS CHAR),'__NULL__') AS order_item_id,IFNULL(CAST(product_id AS CHAR),'__NULL__') AS product_id,IFNULL(CAST(seller_id AS CHAR),'__NULL__') AS seller_id,IFNULL(CAST(shipping_limit_date AS CHAR),'__NULL__') AS shipping_limit_date,IFNULL(CAST(price AS CHAR),'__NULL__') AS price,IFNULL(CAST(freight_value AS CHAR),'__NULL__') AS freight_value FROM order_items"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/raw_20261227_013754/order_items",
+            "fileType": "text",
+            "fileName": "order_items",
+            "column": [
+              {
+                "name": "order_id",
+                "type": "string"
+              },
+              {
+                "name": "order_item_id",
+                "type": "string"
+              },
+              {
+                "name": "product_id",
+                "type": "string"
+              },
+              {
+                "name": "seller_id",
+                "type": "string"
+              },
+              {
+                "name": "shipping_limit_date",
+                "type": "string"
+              },
+              {
+                "name": "price",
+                "type": "string"
+              },
+              {
+                "name": "freight_value",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

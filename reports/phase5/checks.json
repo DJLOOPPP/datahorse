@@ -1,0 +1,23 @@
+{
+  "overview_orders": 96211,
+  "overview_goods_cents": 1318102713,
+  "overview_buyers": 93104,
+  "category_goods_cents": 1318102713,
+  "user_rows": 94930,
+  "seller_rows": 15938,
+  "fulfillment_eligible": 96203,
+  "fulfillment_ontime": 89672,
+  "payment_cents": 1537587544,
+  "recon_orders": 99441,
+  "recon_match": 98089,
+  "recon_mismatch": 576,
+  "category_rows": 1241,
+  "fulfillment_rows": 533,
+  "payment_rows": 80,
+  "recon_summary_rows": 188,
+  "repeat_buyer_months": 1220,
+  "returning_buyer_months": 1826,
+  "period_repeat_buyers_full_window": 2789,
+  "fulfillment_score_count": 95560,
+  "fulfillment_handoff_count": 96025
+}

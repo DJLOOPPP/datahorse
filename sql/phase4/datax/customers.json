@@ -1,0 +1,67 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(CAST(customer_id AS CHAR),'__NULL__') AS customer_id,IFNULL(CAST(customer_unique_id AS CHAR),'__NULL__') AS customer_unique_id,IFNULL(CAST(customer_zip_code_prefix AS CHAR),'__NULL__') AS customer_zip_code_prefix,IFNULL(HEX(customer_city),'__NULL__') AS customer_city,IFNULL(CAST(customer_state AS CHAR),'__NULL__') AS customer_state FROM customers"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/raw_20261227_013754/customers",
+            "fileType": "text",
+            "fileName": "customers",
+            "column": [
+              {
+                "name": "customer_id",
+                "type": "string"
+              },
+              {
+                "name": "customer_unique_id",
+                "type": "string"
+              },
+              {
+                "name": "customer_zip_code_prefix",
+                "type": "string"
+              },
+              {
+                "name": "customer_city",
+                "type": "string"
+              },
+              {
+                "name": "customer_state",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

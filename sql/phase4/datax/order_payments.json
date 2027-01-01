@@ -1,0 +1,67 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "TEMP_USER",
+            "password": "TEMP_PASSWORD",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.46.148:3306/olist_biz?useUnicode=true&characterEncoding=utf8&useSSL=true&requireSSL=true&enabledTLSProtocols=TLSv1.2&verifyServerCertificate=false"
+                ],
+                "querySql": [
+                  "SELECT IFNULL(CAST(order_id AS CHAR),'__NULL__') AS order_id,IFNULL(CAST(payment_sequential AS CHAR),'__NULL__') AS payment_sequential,IFNULL(HEX(payment_type),'__NULL__') AS payment_type,IFNULL(CAST(payment_installments AS CHAR),'__NULL__') AS payment_installments,IFNULL(CAST(payment_value AS CHAR),'__NULL__') AS payment_value FROM order_payments"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://hadoop01:8020",
+            "path": "/user/hadoop/olist4/raw_20261227_013754/order_payments",
+            "fileType": "text",
+            "fileName": "order_payments",
+            "column": [
+              {
+                "name": "order_id",
+                "type": "string"
+              },
+              {
+                "name": "payment_sequential",
+                "type": "string"
+              },
+              {
+                "name": "payment_type",
+                "type": "string"
+              },
+              {
+                "name": "payment_installments",
+                "type": "string"
+              },
+              {
+                "name": "payment_value",
+                "type": "string"
+              }
+            ],
+            "writeMode": "nonConflict",
+            "fieldDelimiter": "\t",
+            "encoding": "UTF-8"
+          }
+        }
+      }
+    ]
+  }
+}

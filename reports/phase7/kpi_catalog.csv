@@ -1,0 +1,33 @@
+dashboard,metric,tableau_calculation,source_file,grain,unit,validation_or_definition,status
+经营总览,商品成交额,SUM(goods_amount),data/tableau/olist_ads_overview_month.csv,order_month_date,R$,"= 13,181,027.13（checks.overview_goods_cents / 100）",已实现（KPI 卡 + 月度趋势）
+经营总览,订单数,SUM(order_count),data/tableau/olist_ads_overview_month.csv,order_month_date,单,"= 96,211（checks.overview_orders）",已实现（KPI 卡 + 月度趋势）
+经营总览,月度客单价,SUM(goods_amount) / SUM(order_count),data/tableau/olist_ads_overview_month.csv,order_month_date,R$,月度加权客单价；全窗口 137.00；禁止 AVG(avg_order_value),已实现（图表：月度客单价）
+用户复购,去重买家数,COUNTD(customer_unique_id),data/tableau/olist_ads_user_month.csv,customer_unique_id,人,"= 93,104；不可把月度 buyer_count 相加（月度合计 94,930）",已实现（用户复购-KPI-去重买家数）
+经营总览,月度买家合计,SUM(buyer_count),data/tableau/olist_ads_overview_month.csv,order_month_date,R$,"月度算术合计 94,930（KPI 卡展示；不可跨月累加，全窗口去重 93,104）",已实现（KPI 卡）
+商品类目,类目成交额,SUM(goods_amount),data/tableau/olist_ads_category_month.csv,"category_label,order_month_date",R$,phase5 category_goods_cents,已实现（KPI 卡-商品成交额 + 图表）
+商品类目,类目贡献率排名（全期）,IF SUM({FIXED [order_month_date] : SUM([goods_amount])}) = 0 THEN NULL ELSE SUM([goods_amount]) / SUM({FIXED [order_month_date] : SUM([goods_amount])}) END,data/tableau/olist_ads_category_month.csv,"category_label,order_month_date",比例,按同月全部类目金额加权（FIXED 分母）；禁止 SUM(contribution_rate),已实现（计算字段“类目贡献率（全期）”）
+商品类目,类目贡献率（单月）,contribution_rate,data/tableau/olist_ads_category_month.csv,"category_label,order_month_date",比例,ADS 已计算（类目金额 / 同月全部类目金额）,数据字段
+商品类目,类目月度明细,SUM(goods_amount),data/tableau/olist_ads_category_month.csv,"category_label,order_month_date",R$,Top12 类目 × 20 个月点阵图,已实现（点阵图）
+用户复购,月度复购买家,SUM(is_repeat_buyer),data/tableau/olist_ads_user_month.csv,order_month_date,人,"月度合计 1,220（人次，不可当全窗口去重）",已实现（KPI 卡-月度复购买家合计 + 图表）
+用户复购,首购群成交额,SUM(goods_amount),data/tableau/olist_ads_user_month.csv,first_order_month,R$,按首购月汇总,已实现
+用户复购,首购群订单量,SUM(order_count),data/tableau/olist_ads_user_month.csv,first_order_month,单,按首购月汇总,已实现
+用户复购,回流买家,SUM(is_returning_buyer),data/tableau/olist_ads_user_month.csv,order_month_date,人,"活跃月晚于首购月；月度合计 1,826",已实现（KPI 卡-回流买家合计）
+用户复购,全窗口复购买家,COUNTD(IF [is_period_repeat_buyer] = 1 THEN [customer_unique_id] END),data/tableau/olist_ads_user_month.csv,customer_unique_id,人,"= 2,789（阶段二 K14 / 全窗口 ≥2 单）",已实现（KPI 卡-全窗口复购买家）
+用户复购,用户生命周期月龄,AVG(cohort_age_month),data/tableau/olist_ads_user_month.csv,"first_order_month,cohort_age_month",月,仅用于分布描述，非核心经营 KPI,设计（Cohort 热力图未实现）
+商家绩效,商家成交额,SUM(goods_amount),data/tableau/olist_ads_seller_month.csv,"seller_id,order_month_date",R$,按月×商家,已实现（商家成交额排名 Top10）
+商家绩效,商家月度成交额,SUM(goods_amount),data/tableau/olist_ads_seller_month.csv,"seller_id,order_month_date",R$,按月×商家,已实现
+商家绩效,商家准时率,SUM(ontime_order_count) / SUM(eligible_order_count),data/tableau/olist_ads_seller_month.csv,"seller_id,order_month_date",比例,分母仅单商家且时效有效订单,已实现
+商家绩效,商家平均评分,SUM(score_sum) / SUM(score_count),data/tableau/olist_ads_seller_month.csv,"seller_id,order_month_date",分,加权；score_count=0 返回 NULL；禁止 AVG(avg_score),已实现（KPI 卡-商家平均评分）
+物流履约,州准时率,SUM(ontime_order_count) / SUM(eligible_order_count),data/tableau/olist_ads_fulfillment_month.csv,"customer_state,order_month_date",比例,仅完整履约有效单作分母,已实现（图表：各州准时率排名）
+物流履约,州平均配送天数,SUM(delivery_seconds_sum) / SUM(eligible_order_count) / 86400,data/tableau/olist_ads_fulfillment_month.csv,"customer_state,order_month_date",天,下单→签收；禁止 AVG(avg_delivery_days),已实现（图表：各州平均配送天数）
+物流履约,履约月度准时率,SUM(ontime_order_count) / SUM(eligible_order_count),data/tableau/olist_ads_fulfillment_month.csv,order_month_date,比例,按月加权,已实现（图表：履约月度准时率）
+物流履约,平均交接小时,SUM(handoff_seconds_sum) / SUM(handoff_count) / 3600,data/tableau/olist_ads_fulfillment_month.csv,"customer_state,order_month_date",小时,下单→交承运商,计算字段（未建工作表）
+物流履约,履约平均评分,SUM(score_sum) / SUM(score_count),data/tableau/olist_ads_fulfillment_month.csv,"customer_state,order_month_date",分,加权；score_count=0 返回 NULL,已实现（KPI 卡-物流平均评分）
+支付结构,支付金额,SUM(payment_amount),data/tableau/olist_ads_payment_month.csv,"payment_type,order_month_date",R$,"窗口内 delivered 订单支付记录合计 15,375,875.44",已实现（KPI 卡 + 支付方式金额）
+支付结构,月度支付金额,SUM(payment_amount),data/tableau/olist_ads_payment_month.csv,"payment_type,order_month_date",R$,支付记录粒度,已实现（图表：月度支付金额）
+支付结构,支付方式笔数,SUM(payment_count),data/tableau/olist_ads_payment_month.csv,"payment_type,order_month_date",笔,笔数可大于订单数（一单多支付记录）,已实现（图表：支付方式笔数）
+支付结构,支付占比,SUM(payment_amount) / SUM({FIXED [order_month_date] : SUM(payment_amount)}),data/tableau/olist_ads_payment_month.csv,"payment_type,order_month_date",比例,金额加权；禁止 SUM(payment_share),计算字段（未建工作表）
+订单对账,对账一致订单数,COUNT(IF match_status = 'MATCH' THEN order_id END),data/tableau/olist_ads_reconciliation_order.csv,order_id,单,"= 98,089",设计（数据层就绪）
+订单对账,金额差异订单数,COUNT(IF match_status = 'DIFFERENCE' THEN order_id END),data/tableau/olist_ads_reconciliation_order.csv,order_id,单,= 576,设计（数据层就绪）
+订单对账,对账差额,SUM(gap_amount),data/tableau/olist_ads_reconciliation_order.csv,order_id,R$,应付与支付差额，正负保留，不是退款,设计（数据层就绪）
+订单对账,对账状态分布,SUM(order_count),data/tableau/olist_ads_reconciliation_summary.csv,"order_month,status,match_status",单,"MATCH 98,089 / DIFFERENCE 576 / ITEM_MISSING 775 / PAYMENT_MISSING 1",设计（数据层就绪）

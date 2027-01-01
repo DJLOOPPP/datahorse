@@ -1,0 +1,8 @@
+{
+  "batch": "test_20261227_013522",
+  "folder": "/user/hadoop/olist4/test_20261227_013522",
+  "tables": {
+    "orders": 100
+  },
+  "sample_equal": true
+}
