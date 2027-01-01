@@ -25,7 +25,7 @@ Tableau 看板按业务流程合并为四个工作簿，减少重复打开和重
 
 工作簿直接连接 `data/tableau` 下的 CSV，可在 Tableau Desktop 中打开；汇总入口 `reports/phase6/Olist-Commerce-DW.twb` 保留 6 个数据源 / 42 个工作表 / 6 个仪表板。四个业务工作簿与数据文件需要保持项目目录层级不变。
 
-另提供浏览器看板 [reports/tableau/index.html](reports/tableau/index.html)，由 `scripts/build_browser_data.py` 从同一套 `data/tableau` CSV 生成 `reports/tableau/data/*.csv` 与 `summary.json`，支持月份筛选、四个主题页和趋势图点击联动，并随 GitHub Pages 自动发布。
+另提供浏览器看板 [reports/tableau/index.html](reports/tableau/index.html)，由 `scripts/build_browser_data.py` 从同一套 `data/tableau` CSV 生成 `reports/tableau/data/*.csv` 与 `summary.json`。浏览器看板与 Tableau 工作簿统一为同一套高对比青绿风格，支持月份筛选、四个主题页签、趋势图节点点击（含键盘操作）联动筛选与重置；交互由 `scripts/browser_e2e.py`（Edge headless + CDP）自动验证，并随 GitHub Pages 自动发布。
 
 ## 技术栈
 
@@ -39,6 +39,7 @@ D:\anaconda\python.exe scripts\build_tableau_theme_workbooks.py
 D:\anaconda\python.exe scripts\phase6_make_twb.py
 D:\anaconda\python.exe scripts\build_browser_data.py
 D:\anaconda\python.exe scripts\phase6_check.py
+D:\anaconda\python.exe scripts\browser_e2e.py
 D:\anaconda\python.exe scripts\run_checks.py
 ```
 

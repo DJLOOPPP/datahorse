@@ -10,6 +10,7 @@
 7. reports/phase6/screenshots 7 张截图存在且分辨率达标
 8. reports/tableau/index.html 内联 JS 语法（node --check，node 不可用时跳过）
 9. 浏览器看板数据 reports/tableau/data 与 summary.json 口径一致、商家 ID 已匿名化
+10. scripts/browser_e2e.py 浏览器交互 E2E（Edge headless + CDP；缺 Edge/依赖时 SKIP）
 
 用法：D:\\anaconda\\python.exe scripts\\run_checks.py
 任一项失败返回非零退出码。
@@ -311,6 +312,7 @@ def main():
     ok &= check_screenshots()
     ok &= check_js_syntax()
     ok &= check_browser_data()
+    ok &= run_step("browser_e2e.py", [PY, str(ROOT / "scripts" / "browser_e2e.py")])
     print("ALL CHECKS PASS" if ok else "CHECKS FAILED")
     return 0 if ok else 1
 
