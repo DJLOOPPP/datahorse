@@ -15,6 +15,7 @@
 
 订单对账主题的两张表（`olist_ads_reconciliation_order.csv`、`olist_ads_reconciliation_summary.csv`）保留在数据层，用于对账验收与异常订单下钻。
 
-`reports/phase6/Olist-Commerce-DW.twb` 与 `reports/phase6/workbooks/` 下的六个主题工作簿都通过相对路径直接连接本目录的 CSV，不再使用 `perf_gantt.tab` 之类的桥接文件。
+`reports/phase6/Olist-Commerce-DW.twb` 与 `reports/phase6/workbooks/` 下的四个业务工作簿都通过相对路径直接连接本目录的 CSV，不再使用 `perf_gantt.tab` 之类的桥接文件。
 
 行数（与阶段五 ADS 和 MySQL `olist_ads` 一致）：overview 20、category 1,241、user 94,930、seller 15,938、fulfillment 533、payment 80、reconciliation_order 99,441、reconciliation_summary 188。
+

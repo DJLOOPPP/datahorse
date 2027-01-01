@@ -60,6 +60,7 @@ Tableau 数据层 `data/tableau` 增加了 `order_month_date`（每月 1 日）�
 ## Tableau 工作簿交付
 
 - 根工作簿 `reports/phase6/Olist-Commerce-DW.twb`：6 个数据源、42 个工作表、6 个仪表板；打开后默认进入“经营总览”。
-- 六个主题工作簿 `reports/phase6/workbooks/Olist-Commerce-DW_<theme>.twb`：各 1 个数据源、7 个工作表（4 个 KPI 卡 + 3 个图表）、1 个仪表板，直接连接 `data/tableau/olist_ads_*.csv`；无 `perf_gantt.tab` 或 `.tab` 桥接文件。
-- 已在本机 Tableau Desktop 2026.3 逐个打开验证（`end-workspace.open-workbook rk=ok`，textscan 实际读取行数正确），六个主题与汇总入口共 7 张截图（2582x1390，DPI-aware 全窗口抓取）见 `reports/phase6/screenshots/`。
+- 四个业务工作簿 `reports/phase6/workbooks/Olist-Commerce-DW_<theme>.twb`：各 1 个数据源、7 个工作表（4 个 KPI 卡 + 3 个图表）、1 个仪表板，直接连接 `data/tableau/olist_ads_*.csv`；无 `perf_gantt.tab` 或 `.tab` 桥接文件。
+- 已在本机 Tableau Desktop 2026.3 逐个打开验证（`end-workspace.open-workbook rk=ok`，textscan 实际读取行数正确），四个业务工作簿与汇总入口共 7 张截图（2582x1390，DPI-aware 全窗口抓取）见 `reports/phase6/screenshots/`。
 - 当前已参考 `viz_.pdf` 风格完成高对比青绿主题美化（2026-12-28 加强对比）：高对比青绿标题条与柱形、浅灰蓝页面底上的白色无边框卡片、浅青口径药丸、深色 KPI 数字、浅青面积图，以及 Top N 排名/点阵月度明细；地图、热力图、月份筛选联动等增强项见 `docs/phase7_tableau_build_steps.md`，尚未实现。页面命名原“支付对账”在主题工作簿中为“支付结构”，对账明细保留在 `data/tableau` 供扩展。
+

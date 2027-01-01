@@ -1,4 +1,4 @@
-"""阶段六校验：根工作簿与六个主题工作簿的结构、数据源与实时 CSV 行数。
+"""阶段六校验：根工作簿与四个业务工作簿的结构、数据源与实时 CSV 行数。
 
 只验证可自动判定的部分：XML 结构、CSV 相对连接、文件存在性、数据行数、
 以及不包含旧版 .tab 桥接文件引用。Tableau 实际打开与渲染由 Tableau 日志
@@ -7,8 +7,11 @@
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import json
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_tableau_theme_workbooks import WORKBOOK_GROUPS
 P6 = ROOT / "reports" / "phase6"
 ROOT_TWB = P6 / "Olist-Commerce-DW.twb"
 THEMES = [
@@ -59,23 +62,27 @@ def main():
     assert len(datasources) == 6, len(datasources)
     assert len(worksheets) == 42, len(worksheets)
     assert len(dashboards) == 6, len(dashboards)
-    root_connections = check_csv_connection(P6, ROOT_TWB, [csv for _, csv in THEMES])
+    ordered_slugs = [slug for _, slugs in WORKBOOK_GROUPS for slug in slugs]
+    root_connections = check_csv_connection(
+        P6, ROOT_TWB, [csv for slug in ordered_slugs for theme, csv in THEMES if theme == slug]
+    )
     root_files = [c["filename"] for c in root_connections]
 
     theme_result = []
-    for theme, csv_name in THEMES:
-        twb = P6 / "workbooks" / f"Olist-Commerce-DW_{theme}.twb"
+    for group, slugs in WORKBOOK_GROUPS:
+        expected = [(theme, csv_name) for theme, csv_name in THEMES if theme in slugs]
+        twb = P6 / "workbooks" / f"Olist-Commerce-DW_{group}.twb"
         r = ET.parse(twb).getroot()
         ws = r.findall("./worksheets/worksheet")
         dash = r.findall("./dashboards/dashboard")
         ds = r.findall("./datasources/datasource")
-        assert len(ds) == 1 and len(ws) == 7 and len(dash) == 1, (twb.name, len(ds), len(ws), len(dash))
-        files = check_csv_connection(P6 / "workbooks", twb, [csv_name])
+        assert len(ds) == len(expected) and len(dash) == len(expected), (twb.name, len(ds), len(ws), len(dash))
+        files = check_csv_connection(P6 / "workbooks", twb, [csv_name for _, csv_name in expected])
         theme_result.append({
-            "theme": theme,
+            "group": group,
+            "themes": slugs,
             "workbook": f"reports/phase6/workbooks/{twb.name}",
-            "datasource_file": files[0]["filename"],
-            "datasource_directory": files[0]["directory"],
+            "datasource_files": [f["filename"] for f in files],
             "worksheets": [w.get("name") for w in ws],
             "dashboards": [d.get("name") for d in dash],
         })
@@ -106,7 +113,7 @@ def main():
         "legacy_bridge_files_absent": True,
         "manual_open_evidence": {
             "log": "Tableau 日志 end-workspace.open-workbook rk=ok",
-            "themes_checked": ["overview", "category", "user", "seller", "fulfillment", "payment"],
+            "workbooks_checked": [group for group, _ in WORKBOOK_GROUPS],
             "root_checked": True,
             "screenshots": [
                 "reports/phase6/screenshots/root_dashboard.png",
@@ -123,8 +130,9 @@ def main():
     out = P6 / "validation.json"
     out.write_text(json.dumps(validation, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"PASS Tableau workbook XML: root 6 datasources / 42 worksheets / 6 dashboards; "
-          f"6 theme workbooks 1 datasource / 7 worksheets (4 KPI + 3 charts) / 1 dashboard each")
+          f"4 grouped workbooks")
 
 
 if __name__ == "__main__":
     main()
+

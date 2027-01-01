@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_tableau_theme_workbooks import (  # noqa: E402
     ROOT_TWB,
-    THEMES,
+    THEMES, WORKBOOK_GROUPS,
     build_workbook,
     prepare_theme,
     write_workbook,
@@ -16,7 +16,8 @@ from build_tableau_theme_workbooks import (  # noqa: E402
 
 
 def main():
-    themes = [prepare_theme(theme) for theme in THEMES]
+    by_slug = {theme["slug"]: prepare_theme(theme) for theme in THEMES}
+    themes = [by_slug[slug] for _, slugs in WORKBOOK_GROUPS for slug in slugs]
     root = build_workbook(themes, "../../data/tableau")
     write_workbook(root, ROOT_TWB)
     print(

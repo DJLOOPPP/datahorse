@@ -9,17 +9,21 @@
   "datasource_files": [
     "olist_ads_overview_month.csv",
     "olist_ads_category_month.csv",
-    "olist_ads_user_month.csv",
     "olist_ads_seller_month.csv",
-    "olist_ads_fulfillment_month.csv",
-    "olist_ads_payment_month.csv"
+    "olist_ads_user_month.csv",
+    "olist_ads_payment_month.csv",
+    "olist_ads_fulfillment_month.csv"
   ],
   "theme_workbooks": [
     {
-      "theme": "overview",
+      "group": "overview",
+      "themes": [
+        "overview"
+      ],
       "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_overview.twb",
-      "datasource_file": "olist_ads_overview_month.csv",
-      "datasource_directory": "../../../data/tableau",
+      "datasource_files": [
+        "olist_ads_overview_month.csv"
+      ],
       "worksheets": [
         "经营总览-KPI-商品成交额",
         "经营总览-KPI-成交订单",
@@ -34,10 +38,16 @@
       ]
     },
     {
-      "theme": "category",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_category.twb",
-      "datasource_file": "olist_ads_category_month.csv",
-      "datasource_directory": "../../../data/tableau",
+      "group": "commercial",
+      "themes": [
+        "category",
+        "seller"
+      ],
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_commercial.twb",
+      "datasource_files": [
+        "olist_ads_category_month.csv",
+        "olist_ads_seller_month.csv"
+      ],
       "worksheets": [
         "商品类目-KPI-商品成交额",
         "商品类目-KPI-类目数",
@@ -45,36 +55,7 @@
         "商品类目-KPI-覆盖月数",
         "类目成交额排名",
         "类目贡献率排名",
-        "类目月度明细"
-      ],
-      "dashboards": [
-        "商品类目"
-      ]
-    },
-    {
-      "theme": "user",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_user.twb",
-      "datasource_file": "olist_ads_user_month.csv",
-      "datasource_directory": "../../../data/tableau",
-      "worksheets": [
-        "用户复购-KPI-月度复购买家合计",
-        "用户复购-KPI-回流买家合计",
-        "用户复购-KPI-全窗口复购买家",
-        "用户复购-KPI-去重买家数",
-        "月度复购买家",
-        "首购群成交额",
-        "首购群订单量"
-      ],
-      "dashboards": [
-        "用户复购"
-      ]
-    },
-    {
-      "theme": "seller",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_seller.twb",
-      "datasource_file": "olist_ads_seller_month.csv",
-      "datasource_directory": "../../../data/tableau",
-      "worksheets": [
+        "类目月度明细",
         "商家绩效-KPI-商家数",
         "商家绩效-KPI-商家准时率",
         "商家绩效-KPI-商家平均评分",
@@ -84,14 +65,51 @@
         "商家月度成交额"
       ],
       "dashboards": [
+        "商品类目",
         "商家绩效"
       ]
     },
     {
-      "theme": "fulfillment",
+      "group": "customer",
+      "themes": [
+        "user",
+        "payment"
+      ],
+      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_customer.twb",
+      "datasource_files": [
+        "olist_ads_user_month.csv",
+        "olist_ads_payment_month.csv"
+      ],
+      "worksheets": [
+        "用户复购-KPI-月度复购买家合计",
+        "用户复购-KPI-回流买家合计",
+        "用户复购-KPI-全窗口复购买家",
+        "用户复购-KPI-去重买家数",
+        "月度复购买家",
+        "首购群成交额",
+        "首购群订单量",
+        "支付结构-KPI-支付金额",
+        "支付结构-KPI-支付笔数",
+        "支付结构-KPI-平均单笔支付",
+        "支付结构-KPI-支付方式数",
+        "支付方式金额",
+        "月度支付金额",
+        "支付方式笔数"
+      ],
+      "dashboards": [
+        "用户复购",
+        "支付结构"
+      ]
+    },
+    {
+      "group": "fulfillment",
+      "themes": [
+        "fulfillment"
+      ],
       "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_fulfillment.twb",
-      "datasource_file": "olist_ads_fulfillment_month.csv",
-      "datasource_directory": "../../../data/tableau",
+      "datasource_files": [
+        "olist_ads_fulfillment_month.csv"
+      ],
       "worksheets": [
         "物流履约-KPI-覆盖州数",
         "物流履约-KPI-履约准时率",
@@ -103,24 +121,6 @@
       ],
       "dashboards": [
         "物流履约"
-      ]
-    },
-    {
-      "theme": "payment",
-      "workbook": "reports/phase6/workbooks/Olist-Commerce-DW_payment.twb",
-      "datasource_file": "olist_ads_payment_month.csv",
-      "datasource_directory": "../../../data/tableau",
-      "worksheets": [
-        "支付结构-KPI-支付金额",
-        "支付结构-KPI-支付笔数",
-        "支付结构-KPI-平均单笔支付",
-        "支付结构-KPI-支付方式数",
-        "支付方式金额",
-        "月度支付金额",
-        "支付方式笔数"
-      ],
-      "dashboards": [
-        "支付结构"
       ]
     }
   ],
@@ -160,13 +160,11 @@
   "legacy_bridge_files_absent": true,
   "manual_open_evidence": {
     "log": "Tableau 日志 end-workspace.open-workbook rk=ok",
-    "themes_checked": [
+    "workbooks_checked": [
       "overview",
-      "category",
-      "user",
-      "seller",
-      "fulfillment",
-      "payment"
+      "commercial",
+      "customer",
+      "fulfillment"
     ],
     "root_checked": true,
     "screenshots": [

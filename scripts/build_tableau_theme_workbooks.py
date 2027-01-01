@@ -271,6 +271,15 @@ THEMES = [
     },
 ]
 
+# 面向业务使用的工作簿分组。每个分组仍保留原主题数据源和口径，
+# 只是把关联度高的仪表板放进同一个 Tableau 工作簿，减少打开入口。
+WORKBOOK_GROUPS = [
+    ("overview", ["overview"]),
+    ("commercial", ["category", "seller"]),
+    ("customer", ["user", "payment"]),
+    ("fulfillment", ["fulfillment"]),
+]
+
 
 def load_columns(path: Path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
@@ -831,19 +840,30 @@ def write_workbook(root, path):
 
 def main():
     themes = [prepare_theme(t) for t in THEMES]
+    by_slug = {theme["slug"]: theme for theme in themes}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for old in OUT_DIR.glob("Olist-Commerce-DW_*.twb"):
+        old.unlink()
     manifest = []
-    for theme in themes:
-        root = build_workbook([theme], "../../../data/tableau")
-        out = OUT_DIR / f"Olist-Commerce-DW_{theme['slug']}.twb"
+    for group_slug, theme_slugs in WORKBOOK_GROUPS:
+        group_themes = [by_slug[slug] for slug in theme_slugs]
+        root = build_workbook(group_themes, "../../../data/tableau")
+        out = OUT_DIR / f"Olist-Commerce-DW_{group_slug}.twb"
         write_workbook(root, out)
-        with (DATA_DIR / theme["file"]).open(encoding="utf-8-sig", newline="") as handle:
-            rows = sum(1 for _ in csv.DictReader(handle))
+        rows = 0
+        files = []
+        sheets = []
+        for theme in group_themes:
+            with (DATA_DIR / theme["file"]).open(encoding="utf-8-sig", newline="") as handle:
+                rows += sum(1 for _ in csv.DictReader(handle))
+            files.append(theme["file"])
+            sheets.extend(s["name"] for s in theme["sheets"])
         manifest.append((
-            theme["slug"], out.name, theme["dashboard"], theme["ds"], theme["file"],
-            rows, ";".join(s["name"] for s in theme["sheets"]),
+            group_slug, out.name, " / ".join(t["dashboard"] for t in group_themes),
+            " / ".join(t["ds"] for t in group_themes), " / ".join(files),
+            rows, ";".join(sheets),
         ))
-        print(f"wrote {out.name}: datasource={theme['ds']} rows={rows} sheets={len(theme['sheets'])}")
+        print(f"wrote {out.name}: themes={','.join(theme_slugs)} rows={rows} sheets={len(sheets)}")
     with (OUT_DIR / "manifest.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["slug", "workbook", "dashboard", "datasource", "csv", "rows", "worksheets"])

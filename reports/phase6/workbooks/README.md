@@ -1,14 +1,14 @@
-# 六个主题 Tableau 工作簿
+# 四个业务 Tableau 工作簿
 
-这些工作簿由 `scripts/build_tableau_theme_workbooks.py` 生成，数据源直接连接 `data/tableau` 下的 ADS CSV（相对路径 `../../../data/tableau`），无 `.tab` 桥接文件。每个工作簿含 1 个数据源、7 个工作表（4 个 KPI 卡 + 3 个图表）、1 个仪表板；版式参考 viz_.pdf 美化并于 2026-12-28 加强对比（高对比青绿标题条与柱形 #0E9FB4、浅灰蓝页面底 #E6EEF0 上的白色无边框卡片、浅青口径药丸 #D8F0F5、深色 KPI 数字 #13212B、浅青面积图 #7FD5E0）。
+工作簿由 `scripts/build_tableau_theme_workbooks.py` 生成，直接连接 `data/tableau` 下的 ADS CSV，不使用桥接文件。关联度高的主题已合并到同一个工作簿，打开入口从六个减少为四个。
 
-|主题|工作簿|数据源 CSV|行数|
+|工作簿|包含的业务主题|数据源|仪表板|
 |---|---|---|---:|
-|经营总览|`Olist-Commerce-DW_overview.twb`|`olist_ads_overview_month.csv`|20|
-|商品类目|`Olist-Commerce-DW_category.twb`|`olist_ads_category_month.csv`|1,241|
-|用户复购|`Olist-Commerce-DW_user.twb`|`olist_ads_user_month.csv`|94,930|
-|商家绩效|`Olist-Commerce-DW_seller.twb`|`olist_ads_seller_month.csv`|15,938|
-|物流履约|`Olist-Commerce-DW_fulfillment.twb`|`olist_ads_fulfillment_month.csv`|533|
-|支付结构|`Olist-Commerce-DW_payment.twb`|`olist_ads_payment_month.csv`|80|
+|`Olist-Commerce-DW_overview.twb`|经营总览|经营月度表|1|
+|`Olist-Commerce-DW_commercial.twb`|商品类目、商家绩效|类目月度表、商家月度表|2|
+|`Olist-Commerce-DW_customer.twb`|用户复购、支付结构|用户月度表、支付月度表|2|
+|`Olist-Commerce-DW_fulfillment.twb`|物流履约|履约月度表|1|
 
-`Olist-Commerce-DW.twb`（汇总入口）位于上一级目录，包含 6 个数据源、42 个工作表和 6 个仪表板，默认进入“经营总览”。工作簿结构与行数由 `scripts/phase6_check.py` 校验，清单见 `manifest.csv`。复制交付目录时保持 `reports/phase6/` 与 `data/tableau/` 的相对层级。
+合并工作簿中的每个业务主题仍保留独立数据源、4 个 KPI 工作表和 3 个分析图表。复制交付目录时保持 `reports/phase6/`、`reports/phase6/workbooks/` 与 `data/tableau/` 的相对层级。
+
+汇总工作簿 `reports/phase6/Olist-Commerce-DW.twb` 保留全部六个 ADS 数据源，便于需要一次性查看全部主题时使用。日常分析推荐从四个业务工作簿进入。

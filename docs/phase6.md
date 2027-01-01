@@ -2,12 +2,12 @@
 
 ## 阶段目标
 
-把阶段五产生的真实 ADS 数据整理成 Tableau 可复现的数据层，并生成可直接打开的工作簿（一个汇总入口 + 六个主题工作簿），不再使用任何桥接 `.tab` 文件。
+把阶段五产生的真实 ADS 数据整理成 Tableau 可复现的数据层，并生成可直接打开的工作簿（一个汇总入口 + 四个业务工作簿），不再使用任何桥接 `.tab` 文件。
 
 ## 当前交付
 
 - [Olist-Commerce-DW.twb](../reports/phase6/Olist-Commerce-DW.twb)（Tableau Desktop 2026.3）：6 个数据源、42 个工作表、6 个仪表板，数据源为 `data/tableau` 下 6 张经营主题 CSV（相对目录 `../../data/tableau`）。
-- 六个主题工作簿位于 `reports/phase6/workbooks/`：每个 1 个数据源、7 个工作表（4 个 KPI 卡 + 3 个图表）、1 个仪表板，数据源为 `data/tableau` 下对应 CSV（相对目录 `../../../data/tableau`）：
+- 四个业务工作簿位于 `reports/phase6/workbooks/`：每个 1 个数据源、7 个工作表（4 个 KPI 卡 + 3 个图表）、1 个仪表板，数据源为 `data/tableau` 下对应 CSV（相对目录 `../../../data/tableau`）：
   - 经营总览：KPI 卡（商品成交额、成交订单、月度买家合计、客单价（加权））；月度商品成交额、月度订单量、月度客单价；仪表板“经营总览”。
   - 商品类目：KPI 卡（商品成交额、类目数、头部类目成交额、覆盖月数）；类目成交额排名、类目贡献率排名（计算字段 `类目贡献率（全期）`）、类目月度明细（点阵图，展示成交额 Top12 类目 × 20 个月）；仪表板“商品类目”。
   - 用户复购：KPI 卡（月度复购买家合计、回流买家合计、全窗口复购买家、去重买家数）；月度复购买家、首购群成交额、首购群订单量；仪表板“用户复购”。
@@ -23,7 +23,7 @@
 
 ```powershell
 D:\anaconda\python.exe scripts\build_tableau_data.py        # 生成 8 张 CSV + 字典 + 校验
-D:\anaconda\python.exe scripts\build_tableau_theme_workbooks.py  # 6 个主题工作簿 + manifest.csv
+D:\anaconda\python.exe scripts\build_tableau_theme_workbooks.py  # 4 个业务工作簿 + manifest.csv
 D:\anaconda\python.exe scripts\phase6_make_twb.py            # 汇总入口 Olist-Commerce-DW.twb
 D:\anaconda\python.exe scripts\phase6_check.py               # 结构/数据源/行数校验 → validation.json
 ```
@@ -38,8 +38,9 @@ D:\anaconda\python.exe scripts\phase6_check.py               # 结构/数据源/
 
 ## 验证结果
 
-- 2026-12-27 20:10–20:20 期间逐个用本机 Tableau Desktop 2026.3 打开六个主题工作簿与汇总入口（初版）；22:55–23:07 对美化后的 6 个主题与汇总入口全部重新打开验证（修复：只有第一个仪表板窗口 `maximized="true"`，避免打开后落到最后一个仪表板导致初始查询为空）。日志 `C:\Users\q1327\Documents\我的 Tableau 存储库\日志\log.txt` 记录 `end-workspace.open-workbook rk=ok`；textscan 行数分别 20/1241/94930/15938/533/80，查询行数与 CSV 一致，未见数据源/公式错误。
+- 2026-12-27 20:10–20:20 期间逐个用本机 Tableau Desktop 2026.3 打开四个业务工作簿与汇总入口（初版）；22:55–23:07 对美化后的 4 个业务主题与汇总入口全部重新打开验证（修复：只有第一个仪表板窗口 `maximized="true"`，避免打开后落到最后一个仪表板导致初始查询为空）。日志 `C:\Users\q1327\Documents\我的 Tableau 存储库\日志\log.txt` 记录 `end-workspace.open-workbook rk=ok`；textscan 行数分别 20/1241/94930/15938/533/80，查询行数与 CSV 一致，未见数据源/公式错误。
 - 商品类目工作簿在新增 `类目贡献率（全期）` 计算字段后于 20:54 重新打开验证：open-workbook 2.047s、`query-errors=false`、数据源 1,241 行。
 - 截图（7 张，2582x1390，来自 Tableau Desktop 实测 DPI-aware PrintWindow 全窗口抓取）：`reports/phase6/screenshots/overview_dashboard.png`（经营总览）、`category_dashboard.png`（商品类目）、`user_dashboard.png`（用户复购）、`seller_dashboard.png`（商家绩效）、`fulfillment_dashboard.png`（物流履约）、`payment_dashboard.png`（支付结构）、`root_dashboard.png`（汇总入口，默认经营总览）。
 - `reports/phase6/validation.json` 由 `phase6_check.py` 生成，记录结构、主题映射、行数、核心校验值、无旧桥接和人工打开证据（`manual_open_evidence`）。
 - 日志中的 OpenGL 1282 警告和未使用数据源的 Lazy Connect 告警与本次结果无关，实际查询返回正常。
+

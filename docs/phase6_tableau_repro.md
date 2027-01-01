@@ -54,3 +54,4 @@ CSV 行数与 `reports/phase5/mysql_validation.json`、`reports/phase5/marts_cou
 - **数据源文件名报错**：确认 CSV 位于 `data/tableau`，且工作簿在 `reports/phase6/` 或 `reports/phase6/workbooks/` 的原始层级。
 - **打开后看到空白**：用旧版工作簿会打开最后一个仪表板；当前版仅第一个仪表板窗口设置最大化，默认进入“经营总览”。
 - **中文乱码/字段识别错误**：`build_tableau_data.py` 输出 UTF-8 无 BOM，工作簿连接声明 UTF-8；若手工另存 CSV 请保持编码并用标准日期格式（`YYYY-MM-01`）。
+

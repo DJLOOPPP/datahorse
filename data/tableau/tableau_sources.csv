@@ -7,3 +7,4 @@ dashboard,file,grain,primary_key,rows,source
 支付结构,olist_ads_payment_month.csv,月份×支付方式,"order_month,payment_type",80,reports/phase5/ads_payment_month.csv
 订单对账,olist_ads_reconciliation_order.csv,订单,order_id,99441,reports/phase5/ads_reconciliation_order.csv
 对账汇总,olist_ads_reconciliation_summary.csv,月份×订单状态×匹配状态,"order_month,order_status,match_status",188,reports/phase5/ads_reconciliation_summary.csv
+

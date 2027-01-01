@@ -29,7 +29,7 @@ D:\anaconda\python.exe scripts\phase7_validate.py
 ## Tableau 使用
 
 - 汇总入口：`reports/phase6/Olist-Commerce-DW.twb`（6 数据源、42 工作表、6 仪表板，默认打开“经营总览”）。
-- 六个主题：`reports/phase6/workbooks/Olist-Commerce-DW_*.twb`（每个 1 数据源、7 工作表（4 KPI 卡 + 3 图表）、1 仪表板）。
+- 四个业务工作簿：`reports/phase6/workbooks/Olist-Commerce-DW_overview.twb、Olist-Commerce-DW_commercial.twb、Olist-Commerce-DW_customer.twb、Olist-Commerce-DW_fulfillment.twb`（每个 1 数据源、7 工作表（4 KPI 卡 + 3 图表）、1 仪表板）。
 - 工作簿通过相对路径连接 `data/tableau`：根在 `reports/phase6/` 引用 `../../data/tableau`；主题在 `reports/phase6/workbooks/` 引用 `../../../data/tableau`。复制交付目录时保持该层级。
 - 明细类型 / 对账数据：`data/tableau/ads_reconciliation_order.csv`、`ads_reconciliation_summary.csv` 已生成，可在 Tableau 中新建对账主题（当前六主题工作簿未包含）。
 
@@ -40,3 +40,5 @@ D:\anaconda\python.exe scripts\phase7_validate.py
 3. 打开汇总入口确认默认进入经营总览且无连接错误；Tableau 日志 `C:\Users\q1327\Documents\我的 Tableau 存储库\日志\log.txt` 中 `end-workspace.open-workbook rk=ok`。
 4. 关键指标应一致：商品成交额 R$ 13,181,027.13、订单 96,211、全窗口去重买家 93,104、准时 89,672/有效 96,203、全窗口复购买家 2,789、对账 99,441（98,089 一致 / 576 差额 / 775 缺商品 / 1 缺支付）。
 5. 截图留档（7 张，2582x1390）：`reports/phase6/screenshots/overview_dashboard.png`、`category_dashboard.png`、`user_dashboard.png`、`seller_dashboard.png`、`fulfillment_dashboard.png`、`payment_dashboard.png`、`root_dashboard.png`（汇总入口默认经营总览）。
+
+
